@@ -30,9 +30,6 @@
     <a href="https://nextjs.org/" target="_blank">
       <img src="https://user-images.githubusercontent.com/643171/203530354-f898ddfc-864f-460e-9780-4f3717256130.png" alt="nextjs" width="30" />
     </a>
-    <a href="https://mobx.js.org/README.html" target="_blank">
-      <img src="https://mobx.js.org/assets/mobx.png" alt="mobx" width="30" />
-    </a>
     <a href="https://mui.com/" target="_blank">
       <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/materialui/materialui-original.svg" alt="mui" width="30" />
     </a>
@@ -201,57 +198,18 @@ The React starter's root contains all the configuration files of the tools used 
 * `.stories-approved` - a place where images of all of the defined `Storybook` stories are stored
 * `.playwright-approved` - a place where all Playwright screenshots are stored
 * `app` - a folder which Next.js uses for its [file-system based app router](https://nextjs.org/docs/app/building-your-application/routing#roles-of-folders-and-files)
-* `app-models` - a place where all the app-models that exist within the application are stored
-* `component-models` - a place where all the component-models that exist within the application are stored
 * `components` - shared UI components used across pages
 * `config` - a place where the various configuration files, used by the application itself, are stored (e.g. internationalization configuration, MUI themes, Next.js fonts or something else)
 * `playwright` - a place where Playwright related files are stored
 * `helpers` - a place where all the helpers that exist within the application are stored
 * `hooks` - a place where all custom hooks that exist within the application are stored
-* `mappers` - a place where all the mappers that exist within the application are stored
 * `mocks` - development API handlers, sample data and browser worker setup
-* `models` - a place where all the models that exist within the application are stored
 * `public` - a place where all the static resources of the application are stored (e.g. images, SVGs and files that can be downloaded through the application)
-* `repositories` - a place where all the repositories that exist within the application are stored
 * `services` - a place where all the services that exist within the application are stored
 * `styles` - a place where all the global styles that exist within the application are stored
 * `tests` - a place where all of the tests that exist within the application are stored
-* `view-models` - a place where all the view-models that exist within the application are stored
-
-More details on what each of these entities is can be read in the section on the architecture of the React starter application. Additional note: it is possible to find, in some folders, a file named `TODO_delete_this_later.txt` which sole purpose is to make the folder not empty so that Git can track it.
 
 ## Architecture
-
-Let's start now *in medias res* - the image just below this paragraph shows the architecture of Enterwell React applications. Of course, this is not the only, and at least the only correct architecture of the React application, but it is an architecture around which the elders of Enterwell almost unanimously agreed. Different segments of the architecture will be explained below.
-
-```mermaid
-flowchart LR
-    Component --> AppModel
-    Page --> ViewModel
-    ViewModel --> Repository
-    Repository <--> Mapper
-    Mapper --> Model
-    AppModel --> Repository
-    Repository --> external
-    subgraph external[External resources]
-        direction LR
-        ExtApi[API]
-        ExtGraph[GraphQL]
-        ExtOther[Other resources...]
-    end
- ```
- 
- Missing from diagram above is `AppModel` since it's not used that often. It fits into above diagram as follows.
- 
- ```mermaid
- flowchart LR
-    S1[...] -->  ViewModel
-    S2[...] -->  Component
-    ViewModel --> AppModel
-    Component --> AppModel
-    AppModel --> Repository
-    Repository --> S3[...]
- ```
 
 ### Components
 
@@ -259,117 +217,36 @@ The [Next.js App Router](https://nextjs.org/docs/app/building-your-application/r
 
 Keep styles and components used by a single page in its route folder. Put reusable components such as `Pagination` in `components`. Use `layout.tsx` for UI shared by a group of routes, such as the user information form above both Pokémon pages.
 
-The Pokémon pages are Client Components because they use MobX and React hooks. Their layouts export the corresponding page metadata on the server. The `[pokemonId]` layout also exports `generateStaticParams` so static builds can generate a file for each Pokémon.
+The Pokémon pages use React hooks on the client. Their layouts provide metadata on the server. The `[pokemonId]` layout also calls `getPokemons` during static export to generate a file for each Pokémon ID.
 
 ### Data
 
-Each React component has support for data persistence in the form of its `state`. If the application has slightly larger components with a larger amount of data, the `state` of these components can easily become obscure, and the components themselves become too polluted with the application's logic. To address this problem, over time, libraries have emerged that simulate `state` behavior (in the sense that they activate component re-render when data on which it depends changes) but also allow data on which the component depends to be stored outside of it. One of these libraries is [`mobx`](#default-packages) which is used in Enterwell React applications.
+[QueryProvider](components/providers/QueryProvider.tsx) wraps the app in a TanStack Query client and the nuqs adapter for the Next.js App Router. Choose where to store a value based on how users interact with it.
 
-In general, both data storage methods are combined within Enterwell React applications. When it comes to forms or some components with a small amount of data that need to be stored, then `state` is used for storage. When it comes to larger components with more complex logic, then data and logic are separated from the components into separate units. The following is a hierarchy of units for data persistence in the application.
-
-#### App-model
-
-App-models persist data that is common to the entire application and that should be preserved throughout the use of the application, regardless of the route on which the user is located.
-
-Pages generally access app-models through their view-models. Shared components such as `UserInformation` can access an app-model directly.
-
-In addition to data, app-models also contain logic for retrieving and modifying them.
-
-#### View-model
-
-A view-model stores page data and the logic for retrieving and updating it. Choose how long to keep that data based on how users navigate the application. For example, `PokemonsViewModel` keeps the selected list page when a user opens a Pokémon and returns. `PokemonDetailsViewModel` clears the previous Pokémon on unmount so the next details page starts in a loading state.
-
-#### Component-model
-
-Data that is inherent to a `component` persists in component-models. Component-models should not be made for all components, but only for those with more complex logic (e.g. when the same modal is used to create something on multiple pages in the application, it is more appropriate to separate logic into a component-model than to repeat it in each view model and then forward it to the component).
+| State | Where it lives | Example |
+| --- | --- | --- |
+| API responses | TanStack Query cache | Pokémon list by page and details by ID |
+| Shareable navigation state | URL search parameters via nuqs | `/pokemons?page=2` |
+| Saved preferences | Local storage via React's `useSyncExternalStore` | User name and theme |
+| Temporary input | React's `useState` | Name being edited before pressing Enter |
 
 ### Logic
 
-It has already been mentioned that part of the application logic is located in app-models, view-models and component-models. The logic distributed across these units should be closely related only to the data they contain. Looking at the previous picture, it is evident that there is another layer of logic which segments will be discussed in this section.
+[PokemonService](services/PokemonService.ts) requests typed PokéAPI responses through the shared [Axios client](services/HttpService.ts). The pages read the response fields directly. Include each input that changes the response in the query key, and pass the query's `signal` to the HTTP request so TanStack Query can cancel unused requests.
 
-#### Model
-
-Models are classes that represent entities used in an application. Data retrieved from the server (or other data source) needs to be mapped to appropriate models.
-
-#### Mapper
-
-Mappers are sets of functions that provide a data mapping service. The most common use case is to use them when mapping data from the server to the models used in the application. When mapping, it is possible to make appropriate transformations over individual data (e.g. data formatting, data localization, etc.).
-
-#### Repository
-
-Repositories are sets of functions that serve as application boundaries and through which the application retrieves data. How the data will be retrieved depends solely on the repository or the application itself. The most common way to retrieve data is from an API, but data can also be retrieved from `local storage`, for example.
-
-Repository methods use individual mappers to map the data they retrieve.
-
-#### Service
-
-Services are sets of functions that provide an application-specific role, such as displaying notifications, communicating with `local storage`, communicating with an API or something else.
+The query client treats data as fresh for one minute. Failed requests trigger a notification through the query cache. When a page has no data to show, it offers a Retry button.
 
 The root layout mounts one Sonner `Toaster`. Use [NotificationsService](./services/NotificationsService.ts) to show messages in the bottom-right corner. Success messages disappear after three seconds. Errors, warnings and info messages stay open until the user clicks them or you call `.close()` on the returned notification. To set a custom timeout, pass milliseconds to `showNotification(message, type, timeout)`. Omitting the timeout or passing `0` keeps the message open.
 
-#### Helper
-
-Helpers are sets of functions very similar in purpose to services, but still a little less specific and they usually provide some "stupid" service that is repeated in several places in the application.
-
-#### Hooks
-
-Hooks are similar in purpose to helpers, but they are primarily focused for being used in React components. They let us extract component logic into reusable functions. Hooks are JavaScript functions whose name starts with `use` and that may call other Hooks.
-
 ### Architecture example
 
-```mermaid
-flowchart TB
-    App --> HomePage
-    App --> PokemonsLayout
-    PokemonsLayout --> PokemonsPage
-    PokemonsLayout --> PokemonDetailsPage
-    PokemonsLayout --> UserInformation
-    UserInformation --> UserAppModel
+The home page links to `/pokemons`. The list reads `page` from the URL with `useQueryState` and uses `['pokemons', page]` as its query key. The first page uses the plain URL. Each pagination click adds a history entry, so Back and Forward restore earlier selections.
 
-    PokemonsPage --> PokemonsViewModel
-    PokemonsViewModel --> PokemonsRepository
+Selecting a Pokémon on page two opens a URL such as `/pokemons/11?page=2`. The details query uses `['pokemon', pokemonId]` because the response depends only on the ID. The Go back link uses the [same page parser and serializer](app/%28routes%29/pokemons/%28routes%29/pagination.ts) to return to the selected list page.
 
-    PokemonDetailsPage --> PokemonDetailsViewModel
-    PokemonDetailsViewModel --> PokemonsRepository
-    PokemonDetailsViewModel --> UserAppModel
-    
-    UserAppModel --> UsersRepository
-        
-    PokemonsRepository --> external
-
-    subgraph subPokemonsRepository[Pokemons Repository]
-        direction BT
-        PokemonsRepository <--> PokemonsMapper
-        PokemonsMapper --> PokemonDetails
-        PokemonsMapper --> PokemonSimplified
-    end
-
-    UsersRepository --> external
-
-    subgraph subUsersRepository[Users Repository]
-        direction BT
-        UsersRepository <--> UsersMapper
-        UsersMapper --> User
-    end
-
-    subgraph external[External resources]
-        direction LR
-        ExtApi[API]
-        ExtGraph[GraphQL]
-        ExtLocalStorage[Local storage]
-        ExtOther[Other resources...]
-    end
-```
-
-For all this not to be just a dead letter on the screen, a smaller application that implements the previously described architecture was created as part of the React starter. The application uses [PokéAPI](https://pokeapi.co/) and, as you can already guess, it is used to view Pokemon.
-
-The home page (`/`) links to the paginated list at `/pokemons`. Selecting a Pokémon opens its details at `/pokemons/[pokemonId]`. The shared layout lets users enter their name on either page. The details page reads that name from `UserAppModel` through `PokemonDetailsViewModel`.
-
-Both Pokémon pages use `withViewModel` to inject their view-model and MobX's `observer` to render updates. The view-models call `PokemonsRepository`, which uses `PokemonsMapper` to convert API responses into `PokemonSimplified` or `PokemonDetails` models.
+The shared layout renders the name field above both pages. [useUserName](hooks/useUserName.ts) keeps the greeting and the details page in sync and reads the saved name after a reload.
 
 The App Router renders `app/not-found.tsx` for unknown routes and `app/error.tsx` for errors caught by the route's error boundary.
-
-The components used within this demo application are not necessarily compatible with the components that should be used on "real" applications. This primarily refers to the `LoadingContainer` component around which the spears are broken and which according to some should behave differently.
 
 We use [Storybook](https://storybook.js.org/docs/react/get-started/introduction) to develop shared components and pages in isolation. For example, the stories in `app/error.stories.tsx` and `app/not-found.stories.tsx` let us preview the error pages without triggering an error in the application.
 
@@ -521,7 +398,8 @@ One of the questions that come up when adding packages is whether they should be
 The following are packages that have been added to the project by default and will most likely be used in the application. If it turns out that there is no need for some of them, they can be removed freely. Note: packages that are tools to help the development and the build of the application (`babel`, `eslint`, `next`, etc.) are not described.
 
 * [`react`](https://reactjs.org/) / [`react-dom`](https://reactjs.org/docs/react-dom.html) - library which role has already been described and which name is in the name of the starter, which implies that it is impossible not to use
-* [`mobx`](https://mobx.js.org/README.html) / [`mobx-react-lite`](https://mobx-react.js.org/) - state management library that allows you to separate application logic from rendering components (allows data changes to cause components to render - it has a similar effect as state components but it is not necessarily related to it)
+* [`@tanstack/react-query`](https://tanstack.com/query/latest/docs/framework/react/overview) - fetches and caches API data
+* [`nuqs`](https://nuqs.dev/) - manages typed URL search parameters
 * [`playwright`](https://playwright.dev/) - library that allows you to write tests for the application
 * [`@mui/material`](https://mui.com/) / [`@mui/icons-material`](https://mui.com/components/material-icons/) - a collection of React components and icons that allows us not to reinvent the wheel by writing our own buttons, inputs and other components
 * [`axios`](https://github.com/axios/axios) - HTTP client that allows easy communication between the application and the server or an API
@@ -660,7 +538,7 @@ Before deploying the application, make sure that all the tasks from the list bel
 * Check image optimization in `next.config.js`
 * Change application's name in the `package.json`
 * Change application's metadata in the `app/layout.jsx` and several pages where the specific page titles are given
-* Remove all unused and starter's specific files (e.g. `PokemonsMapper.js`, `PokemonsRepository.js`...)
+* Remove the example Pokémon routes, service and mocks when replacing the demo with your application
 * Remove all `TODO_delete_this_later` files and empty folders
 * Customize error pages
 * Make sure that the correct API URL is available to the application through the `NEXT_PUBLIC_API_URL` environmental variable (`https://localhost:5001/v1/` is the default)

@@ -22,7 +22,7 @@ function createApi() {
 }
 
 describe('Pokemon mock API', () => {
-  it('paginates the collection and links to details in the format expected by the mapper', async () => {
+  it('paginates the collection and links to details using PokéAPI resource URLs', async () => {
     const request = createApi();
     const page = await request('?offset=1&limit=1');
 

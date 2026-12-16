@@ -1,48 +1,18 @@
 'use client';
 
-// General imports
-import { useEffect, useState } from 'react';
-import { observer } from 'mobx-react-lite';
+import { useState } from 'react';
 import { TextField } from '@mui/material';
 
-import { withAppModels } from '@/helpers/ComponentsHelper';
-import UserAppModel from '@/app-models/UserAppModel';
+import useUserName, { setUserName } from '@/hooks/useUserName';
 
-// Styles import
 import styles from './UserInformation.module.scss';
 
-type MockedUserAppModel = {
-  user: {
-    name: string;
-  },
-  loadUser: () => void;
-  editUser: () => void;
-}
-
-type UserInformationProps = {
-  appModel: UserAppModel | MockedUserAppModel;
-}
-
-/**
- * Function representing the user information component.
- *
- * @returns UserInformation component
- */
-function UserInformation({ appModel }: UserInformationProps) {
-  const {
-    user,
-    loadUser,
-    editUser
-  } = appModel;
-
+export default function UserInformation() {
+  const userName = useUserName();
   const [name, setName] = useState('');
 
-  useEffect(() => {
-    loadUser();
-  }, [loadUser]);
-
   const onChangeName = () => {
-    editUser(name);
+    setUserName(name);
     setName('');
   };
 
@@ -51,7 +21,7 @@ function UserInformation({ appModel }: UserInformationProps) {
       <div className={styles.nameWrapper}>
         Hi
         {' '}
-        <span className={styles.name} data-testid="user-name">{(user && user.name) || 'John Doe'}</span>
+        <span className={styles.name} data-testid="user-name">{userName}</span>
         !
       </div>
       <div className={styles.newNameWrapper}>
@@ -71,10 +41,3 @@ function UserInformation({ appModel }: UserInformationProps) {
     </div>
   );
 }
-
-// Export component without injected props so we can use it in Storybook
-export { UserInformation as SimpleUserInformation };
-
-// Default export with injected App Model
-// @ts-ignore
-export default withAppModels(observer(UserInformation), UserAppModel);

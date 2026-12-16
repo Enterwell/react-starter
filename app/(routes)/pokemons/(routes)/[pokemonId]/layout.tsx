@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-import { getPokemons } from '@/repositories/PokemonsRepository';
+import { getPokemonId, getPokemons } from '@/services/PokemonService';
 
 // Static hosts need a file for every ID, including noncontiguous alternate forms.
 export async function generateStaticParams() {
@@ -9,7 +9,7 @@ export async function generateStaticParams() {
   }
 
   const { results } = await getPokemons({ limit: 100000 });
-  return results.map(({ id }) => ({ pokemonId: String(id) }));
+  return results.map(({ url }) => ({ pokemonId: getPokemonId(url) }));
 }
 
 /**

@@ -22,7 +22,8 @@ test.describe('Pokemons page', () => {
 
     const notifications = page.locator('[data-sonner-toast]');
     for (let count = 1; count <= 3; count++) {
-      await page.getByRole('button', { name: 'Go to next page' }).click();
+      const name = count === 1 ? 'Go to next page' : 'Retry';
+      await page.getByRole('button', { name }).click();
       await expect(notifications).toHaveCount(count);
     }
 
@@ -75,6 +76,7 @@ test.describe('Pokemons page', () => {
     await expect(page.getByTestId('pokemon-item'))
       .toHaveCount(9);
 
+    await expect(page).toHaveURL('/pokemons?page=2');
     await screenshot(page, browserName, __filename, 'pokemon-list-second-page');
 
     await expect(page.getByTestId('pokemon-item').nth(1))
@@ -87,8 +89,57 @@ test.describe('Pokemons page', () => {
     await expect(page.getByTestId('pokemon-item'))
       .toHaveCount(10);
 
+    await expect(page).toHaveURL('/pokemons');
     await expect(page.getByTestId('pokemon-item').nth(1))
       .toContainText('ivysaur');
+  });
+
+  test('restores pages from history and reloads a shared URL', async ({ page }) => {
+    const firstItem = page.getByTestId('pokemon-item').first();
+    await page.getByRole('button', { name: 'Go to next page' }).click();
+    await expect(page).toHaveURL('/pokemons?page=2');
+    await expect(firstItem).toHaveText('metapod');
+
+    await page.goBack();
+    await expect(page).toHaveURL('/pokemons');
+    await expect(firstItem).toHaveText('bulbasaur');
+
+    await page.goForward();
+    await expect(page).toHaveURL('/pokemons?page=2');
+    await page.reload();
+    await expect(firstItem).toHaveText('metapod');
+  });
+
+  test('keeps the selected page when returning from details and reuses the cached list', async ({ page }) => {
+    await page.route('**/pokemon/11', route => route.fulfill({ json: { id: 11, name: 'metapod' } }));
+    await page.getByRole('button', { name: 'Go to next page' }).click();
+    const firstItem = page.getByTestId('pokemon-item').first();
+    await expect(firstItem).toHaveText('metapod');
+    await firstItem.click();
+    await expect(page).toHaveURL('/pokemons/11?page=2');
+    await expect(page.getByTestId('pokemon-name')).toHaveText('metapod');
+
+    const requests: string[] = [];
+    page.on('request', request => {
+      if (request.url().includes('pokemon?offset=')) requests.push(request.url());
+    });
+    await page.getByTestId('pokemon-link').click();
+    await expect(page).toHaveURL('/pokemons?page=2');
+    await expect(firstItem).toHaveText('metapod');
+    expect(requests).toEqual([]);
+  });
+
+  test('falls back to the first page for invalid page numbers', async ({ page }) => {
+    await page.goto('/pokemons?page=-2');
+    await expect(page.getByTestId('pokemon-item').first()).toHaveText('bulbasaur');
+  });
+
+  test('lets users recover from a shared URL beyond the last page', async ({ page }) => {
+    await page.route('**/pokemon?offset=20&limit=10', route => route.fulfill({ json: { count: 19, results: [] } }));
+    await page.goto('/pokemons?page=3');
+    await page.getByRole('button', { name: 'Go to first page' }).click();
+    await expect(page).toHaveURL('/pokemons');
+    await expect(page.getByTestId('pokemon-item').first()).toHaveText('bulbasaur');
   });
 
   /**

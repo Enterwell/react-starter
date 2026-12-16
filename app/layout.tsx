@@ -4,6 +4,7 @@ import { Metadata } from 'next';
 import { roboto } from '@/config/fonts';
 import { PAGE_TITLE_SUFFIX } from '@/config/constants';
 import ThemeRegistry from '@/components/providers/ThemeRegistry/ThemeRegistry';
+import QueryProvider from '@/components/providers/QueryProvider';
 import '@/styles/global.scss';
 
 /**
@@ -51,7 +52,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           richColors
         />
         <ThemeRegistry>
-          {children}
+          <QueryProvider>{children}</QueryProvider>
         </ThemeRegistry>
       </body>
     </html>
