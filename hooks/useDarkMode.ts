@@ -1,26 +1,24 @@
-import { useEffect, useState, useCallback } from 'react';
+import { useSyncExternalStore } from 'react';
 
-import { getIsDarkMode, setIsDarkMode as persistIsDarkMode } from '@/services/ThemeService';
+import { getIsDarkMode, setIsDarkMode } from '@/services/ThemeService';
 
-/**
- * Hook that stores state about is dark mode on.
- *
- * @returns Tuple containing the state value and state setter.
- */
+function subscribe(onChange: () => void) {
+  window.addEventListener('storage', onChange);
+  window.addEventListener('themechange', onChange);
+  return () => {
+    window.removeEventListener('storage', onChange);
+    window.removeEventListener('themechange', onChange);
+  };
+}
+
+function toggleThemeChange() {
+  setIsDarkMode(!getIsDarkMode());
+  // Native storage events only fire in other tabs.
+  window.dispatchEvent(new Event('themechange'));
+}
+
+/** Use the server's light theme during hydration, then read the stored preference. */
 export default function useDarkMode(): [boolean, () => void] {
-  const [isDarkMode, setIsDarkMode] = useState<boolean>(false);
-
-  useEffect(() => {
-    setIsDarkMode(getIsDarkMode());
-  }, []);
-
-  useEffect(() => {
-    persistIsDarkMode(isDarkMode);
-  }, [isDarkMode]);
-
-  const toggleThemeChange = useCallback(() => {
-    setIsDarkMode((prev: boolean) => !prev);
-  }, []);
-
+  const isDarkMode = useSyncExternalStore(subscribe, getIsDarkMode, () => false);
   return [isDarkMode, toggleThemeChange];
 }

@@ -12,42 +12,33 @@ on:
 jobs:
   # Deploy job
   deploy:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
 
     steps:
       # Checkout
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
-      # Installing pnpm
-      - name: Install pnpm
-        uses: pnpm/action-setup@v2.4.0
+      - name: Install Node.js, pnpm and dependencies
+        uses: pnpm/setup@v3.2.0
         with:
-          version: latest
-
-      # Defining what Node.js version to use
-      - name: Use Node.js 18.x
-        uses: actions/setup-node@v4
-        with:
-          node-version: 18.x
-          cache: pnpm
-          cache-dependency-path: ./pnpm-lock.yaml
-
-      # Installing node dependencies using pnpm
-      - name: Pnpm install
-        run: pnpm install --frozen-lockfile
+          runtime: node@26
+          cache: true
+          require-lockfile: true
 
       # Generating .env.local file
       - name: Generating .env.local file
         run: cp .env.local.example .env.local
-      
+
       # Exporting NextJS static files
       - name: Export static files
         run: pnpm export
 
       # Deploying the static page to GitHub Pages
       - name: Deploy
-        uses: JamesIves/github-pages-deploy-action@v4.5.0
+        uses: JamesIves/github-pages-deploy-action@v4.9.0
         with:
           branch: gh-pages
           folder: out

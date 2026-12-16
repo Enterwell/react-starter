@@ -1,27 +1,28 @@
-const path = require('path');
-
-const withReactSvg = require('next-react-svg')({
-  include: path.resolve(__dirname, './public/icons')
-});
-const withBundleAnalyzer = require('@next/bundle-analyzer')({
-  enabled: process.env.ANALYZE === 'true'
-});
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  agentRules: false,
+  experimental: { agentUpgrade: false },
+  devIndicators: process.env.PLAYWRIGHT_TEST ? false : undefined,
   productionBrowserSourceMaps: true,
-  async headers() {
-    // Let the development worker emitted by webpack handle requests from the whole app.
-    if (process.env.NODE_ENV !== 'development' || process.env.NEXT_PUBLIC_API_MOCKING !== 'true') {
-      return [];
+  output: process.env.STATIC_EXPORT === 'true' ? 'export' : undefined,
+  turbopack: {
+    rules: {
+      'public/icons/*.svg': {
+        loaders: ['@svgr/webpack'],
+        as: '*.js'
+      }
     }
-
-    return [{
-      source: '/_next/static/media/mockServiceWorker.:hash.js',
-      headers: [{ key: 'Service-Worker-Allowed', value: '/' }]
-    }];
   },
+  // The development worker must be allowed to control the whole app.
+  ...(process.env.NODE_ENV === 'development' && process.env.NEXT_PUBLIC_API_MOCKING === 'true' && {
+    async headers() {
+      return [{
+        source: '/_next/static/media/mockServiceWorker.:hash.js',
+        headers: [{ key: 'Service-Worker-Allowed', value: '/' }]
+      }];
+    }
+  }),
   images: {
     remotePatterns: [
       {
@@ -29,22 +30,8 @@ const nextConfig = {
         protocol: 'https'
       }
     ],
-    unoptimized: true // NOTE: Remove this line when you don't export app as static
-  },
-  eslint: {
-    dirs: [
-      'app',
-      'app-models',
-      'component-models', 'components', 'config',
-      'helpers', 'hooks',
-      'mappers', 'mocks', 'models',
-      'playwright',
-      'repositories',
-      'services',
-      'tests',
-      'view-models', 'views'
-    ]
+    unoptimized: true
   }
 };
 
-module.exports = withBundleAnalyzer(withReactSvg(nextConfig));
+module.exports = nextConfig;

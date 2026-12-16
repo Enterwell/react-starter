@@ -1,0 +1,27 @@
+allowBuilds:
+  '@parcel/watcher': true
+  esbuild: true
+
+minimumReleaseAgeExclude:
+  - '@next/env@16.5.2'
+  - '@next/eslint-plugin-next@16.5.2'
+  - '@next/swc-darwin-arm64@16.5.2'
+  - '@next/swc-darwin-x64@16.5.2'
+  - '@next/swc-linux-arm64-gnu@16.5.2'
+  - '@next/swc-linux-arm64-musl@16.5.2'
+  - '@next/swc-linux-x64-gnu@16.5.2'
+  - '@next/swc-linux-x64-musl@16.5.2'
+  - '@next/swc-win32-arm64-msvc@16.5.2'
+  - '@next/swc-win32-x64-msvc@16.5.2'
+  - eslint-config-next@16.5.2
+  - next@16.5.2
+
+overrides:
+  # Next.js supplies compatibility wrappers for these ESLint 9 plugins.
+  'eslint-plugin-import>eslint:peer': '^9 || ^10'
+  'eslint-plugin-jsx-a11y>eslint:peer': '^9 || ^10'
+  'eslint-plugin-react>eslint:peer': '^9.7 || ^10'
+  # Keep Jest's file matching and SVGR's selector parser on patched releases.
+  'glob@>=9 <14.0.6': 15.0.5
+  'minimatch@>=7 <11.0.8': 11.0.13
+  'css-what@<8.1.0': 8.1.0

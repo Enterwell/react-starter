@@ -1,24 +1,15 @@
-import { resolve } from 'path';
+import { defineConfig, devices } from '@playwright/test';
 
-import { defineConfig, devices } from '@playwright/experimental-ct-react';
+const baseURL = 'http://127.0.0.1:3100/playwright/index.html';
 
-/**
- * @see https://playwright.dev/docs/test-configuration
- */
 export default defineConfig({
   retries: 2,
   testDir: './tests/component',
-  timeout: 30 * 1000,
   fullyParallel: true,
-  use: {
-    ctPort: 3100,
-    ctViteConfig: {
-      resolve: {
-        alias: {
-          '@': resolve(__dirname, './')
-        }
-      }
-    }
+  use: { baseURL, serviceWorkers: 'block' },
+  webServer: {
+    command: 'pnpm exec vite --host 127.0.0.1 --port 3100 --strictPort',
+    url: baseURL
   },
   /* Configure projects for major browsers */
   projects: [

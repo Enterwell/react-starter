@@ -85,18 +85,16 @@ If any doubts remain after reading this document, feel free to contact us via [G
 * [Packages](#packages)
   * [Default packages](#default-packages)
   * [Additional packages](#additional-packages)
-* [Developing using Storycap](#developing-using-storycap)
+* [Storybook screenshots](#storybook-screenshots)
 * [Launching the application](#launching-the-application)
 * [Predeployment TODOs](#predeployment-todos)
 
 ## Quick start
 
-This project uses [pnpm](https://pnpm.io/) as its package manager so in order to get quickly up and running you will need to have it installed on your machine.
-
-If you don't already have it, you can easily install it by using the following command (assuming you have [Node.js](https://nodejs.org/en/) installed)
+Use [Node.js](https://nodejs.org/) 24.9 or newer. CI uses Node.js 26. Install the [pnpm](https://pnpm.io/) version pinned in `package.json`.
 
 ```bash
-npm install --global pnpm
+npm install --global pnpm@12.29.0
 ```
 
 Now you can setup the application without any hassle using the following command
@@ -105,10 +103,11 @@ Now you can setup the application without any hassle using the following command
 pnpm create next-app -e https://github.com/Enterwell/react-starter
 ```
 
-Create a new local configuration `.env.local` by using the provided example file using the command
+From the project directory, create a local configuration and install the browsers used by Playwright.
 
 ```bash
 cp .env.local.example .env.local
+pnpm exec playwright install --with-deps
 ```
 
 And success, you are ready to rumble!
@@ -159,11 +158,11 @@ Remove the two overrides and restart `pnpm dev` to return to the real API. Produ
 
 ### Customizing features
 
-You can remove features you don't plan to use by calling `pnpm feature:remove <FEATURE>`. Feature that can be removed are as following:
+You can remove features you don't plan to use by calling `pnpm feature:remove <FEATURE>`. The available features are listed below. Run `pnpm install` afterward to update the lockfile.
 
-* `storycap`
-* `storybook` (also removed `storycap`)
-* `playwright`
+* `storycap` (removes only the Storybook screenshot checks)
+* `storybook` (also removes story screenshots)
+* `playwright` (also removes story screenshots)
 * `jest`
 
 ## Why React and why Next.js?
@@ -178,12 +177,14 @@ The React starter's root contains all the configuration files of the tools used 
 
 ### Project root files
 
-* `.eslintrc` - used for configuring [ESLint](https://eslint.org/)
-* `.eslintignore` - used for defining files that will be ignored by [ESLint](https://eslint.org/)
+* `eslint.config.mjs` - defines [ESLint](https://eslint.org/) rules and ignored files
+* `pnpm-workspace.yaml` - configures dependency resolution and allowed install scripts
 * `.gitignore` - used for defining files which changes [Git](https://git-scm.com/) will not track
 * `package.json` - used for defining packages used in the application (so-called `dependencies` and `devDependencies`)
-* `playwright.config.js` - used for configuring [Playwright](https://playwright.dev/)
-* `playwright-ct.config.js` - used for configuring [Playwright's](https://playwright.dev/) component tests
+* `playwright.config.ts` - used for configuring [Playwright](https://playwright.dev/)
+* `playwright-ct.config.ts` - used for configuring [Playwright's](https://playwright.dev/) component tests
+* `playwright-stories.config.ts` - runs the Storybook screenshot checks
+* `vite.config.mts` - configures import aliases and SVG components for Storybook and component tests
 * `jest.config.js` - used for configuring [Jest](https://jestjs.io/)
 * `pnpm-lock.yaml` - used by [pnpm](https://pnpm.io/) to know exactly which versions of the packages need to be installed
 * `next.config.js` - used for defining non-default [Next.js](https://nextjs.org/) configuration
@@ -397,7 +398,7 @@ pnpm storybook
 
 This command will start `Storybook` locally and output the address at which the process is running. Depending on your system configuration, the address will automatically be opened in a new browser tab.
 
-If you don't plan to use Storybook you can remove it using `pnpm feature:remove storybook`. Note that storybook is required for storycap functionality and will be removed if storybook is removed.
+If you don't plan to use Storybook you can remove it using `pnpm feature:remove storybook`. This also removes the Storybook screenshot checks.
 
 ## Styles
 
@@ -446,7 +447,7 @@ pnpm test:unit
 
 Component testing is conceptually the same as unit testing, except that instead of functions, we test components. We want to write these tests because the number of components can very easily reach a large number. Now, after each change in the source code, it becomes almost impossible to check all of their states to see if they still behave as expected.
 
-Component tests are written inside the `tests/component` folder. There are already tests written for each component in the application from the `components` folder. They can be recognized by the `spec.jsx` extension.
+Component tests live in `tests/component`. Register components in `playwright/index.tsx` and use Playwright’s `mount` fixture with the component name and props. Playwright starts the test gallery with Vite.
 
 Component tests can be run directly from the command line using the command
 
@@ -488,7 +489,7 @@ In end-to-end tests, we can use `Playwright`'s handy [screenshot](https://playwr
 
 The command accepts many parameters for image format, clip area, quality, etc.
 
-We have defined our own `screenshot` function that wrapps the `Playwright's` in the `playwright/helpers/PlaywrightHelpers.js` module. The reasoning behind the wrapper was to normalize the directory that will contain the screenshots so we can use it later in our CI (*continuous integration*) pipeline. Our wrapper stores the screenshots in the root `.playwright-pending` directory following the hierarchy:
+We have defined our own `screenshot` function that wrapps the `Playwright's` in the `playwright/helpers/PlaywrightHelpers.ts` module. The reasoning behind the wrapper was to normalize the directory that will contain the screenshots so we can use it later in our CI (*continuous integration*) pipeline. Our wrapper stores the screenshots in the root `.playwright-pending` directory following the hierarchy:
 
 ```
 .playwright-pending
@@ -516,7 +517,7 @@ pnpm e2e-check
 
 which runs our custom logic contained in the `ScreenshotsCompare` helper.
 
-This script is run automatically on all PRs to the `main` and `feature/**` branches, as well as on pushes to the `main` branch by the `.github/workflows/BuildAndTest.yml` GitHub Workflow. The workflow creates a commit with the screenshots to the PR branch.
+The `.github/workflows/CI.yml` workflow runs this script on PRs targeting `main` and `feature/**`. For branches in the same repository it commits screenshot changes to the PR branch.
 
 This gives us an easy way to get a visual comparison of the tests that have changed when reviewing the PRs.
 
@@ -556,27 +557,15 @@ If none of the following packages meet your wishes and demands, you need to add 
 * [`i18next`](https://www.i18next.com/) / [`react-i18next`](https://react.i18next.com/) - framework for internalization of applications with minimal overhead
 * [`moment`](https://momentjs.com/) - library that makes it easier to work with dates and times
 
-## Developing using Storycap
+## Storybook screenshots
 
-For a more organized development of components and pages, we use `Storybook` as we have already mentioned earlier. One of its add-ons we use is called [Storycap](https://github.com/reg-viz/storycap).
-
-`Storycap` crawls `Storybook` and generates images of all defined stories. With the help of these generated images, we can make it easier for us to review PRs and all new future changes.
-
-If you don't plan to use storycap you can remove it using `pnpm feature:remove storycap`.
-
-Script has been defined within `project.json` that is used for this purpose.
+Run the screenshot check with Chromium installed.
 
 ```bash
 pnpm stories-check
 ```
 
-which runs `Storycap` and places generated images in the `.stories-pending` folder in the project root. The script will then run our custom logic contained in the `StoriesCompare.js` helper.
-
-At the end of the execution, images of all of the stories that have changed in this development iteration have now been modified and overwritten in the `.stories-approved` folder (either because we modified the components or because we added, modified, or deleted some of the stories).
-
-This script is run automatically on all PRs to the `main` branch by the `.github/workflows/ScreenshotsCheck.yml` GitHub Action. The workflow creates a commit with the modified images to the PR branch.
-
-This gives us an easy way to get a visual comparison of the stories that have changed when reviewing the PRs.
+The check builds Storybook, reads its story index and captures each story with Playwright. It compares the PNGs in `.stories-pending` with `.stories-approved` and updates the approved files. Review those changes in the PR. To remove just this check, use `pnpm feature:remove storycap`.
 
 ## Launching the application
 
@@ -587,6 +576,8 @@ Starting the application in `development` mode is done with the command
 ```bash
 pnpm dev
 ```
+
+Run `pnpm lint` and `pnpm typecheck` to check the source. The `tsc` executable comes from TypeScript 7, installed as `typescript7`. The `typescript` alias provides the TypeScript 6 compiler API for Storybook and ESLint.
 
 When application development is complete, the application needs to be `built`. `Building` the application is done using the command
 
@@ -610,7 +601,7 @@ Exporting your application to static HTML, which can then be run standalone with
 pnpm export
 ```
 
-This command generates an `out` directory in the project root. Only use this command if you don't need any of the [features](https://nextjs.org/docs/advanced-features/static-html-export#unsupported-features) requiring a `Node.js` server.
+This command generates an `out` directory in the project root. The static export fetches the Pokémon list from `NEXT_PUBLIC_API_URL` to generate detail pages for all available IDs. Use the example API configuration above or provide your own compatible endpoint. Only use this command if you don't need any of the [features](https://nextjs.org/docs/advanced-features/static-html-export#unsupported-features) requiring a `Node.js` server.
 
 ## Predeployment TODOs
 

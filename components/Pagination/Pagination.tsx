@@ -1,5 +1,5 @@
 // General imports
-import clsx from 'clsx';
+import { clsx } from 'clsx';
 import { Pagination as MuiPagination, type PaginationProps } from '@mui/material';
 
 import styles from './Pagination.module.scss';

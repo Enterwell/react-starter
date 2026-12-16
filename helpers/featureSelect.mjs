@@ -3,13 +3,12 @@ import path from 'path';
 
 import fs from 'fs-extra';
 
-// eslint-disable-next-line import/extensions
 import { getFilesRecursively } from './ci/NodeHelpers.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const args = process.argv;
+const args = process.argv.slice(2);
 
 async function setScript(scriptName, value = undefined) {
   const pkgJson = fs.readJsonSync('package.json');
@@ -20,7 +19,7 @@ async function setScript(scriptName, value = undefined) {
     newScripts[scriptName] = value;
   }
   pkgJson.scripts = newScripts;
-  fs.writeJsonSync('package.json', pkgJson, { spaces: 4 });
+  fs.writeJsonSync('package.json', pkgJson, { spaces: 2 });
 }
 
 async function removePackages(packageNames) {
@@ -33,7 +32,7 @@ async function removePackages(packageNames) {
   });
   pkgJson.dependencies = newDependencies;
   pkgJson.devDependencies = newDevDependencies;
-  fs.writeJsonSync('package.json', pkgJson, { spaces: 4 });
+  fs.writeJsonSync('package.json', pkgJson, { spaces: 2 });
 }
 
 function deleteFiles(directoryPath, regex) {
@@ -43,12 +42,11 @@ function deleteFiles(directoryPath, regex) {
     .map((f) => fs.removeSync(f));
 }
 
-async function removeStorycap() {
+async function removeStoryScreenshots() {
   fs.removeSync('.stories-approved');
   fs.removeSync('.stories-pending');
-  fs.removeSync('.storycap-pending');
-
-  await removePackages(['storycap', 'puppeteer']);
+  fs.removeSync('playwright-stories.config.ts');
+  fs.removeSync('tests/stories');
   await setScript('stories-check');
 }
 
@@ -57,21 +55,17 @@ async function removeStorybook() {
   deleteFiles('../components', /\.stories\..*$/);
   deleteFiles('../views', /\.stories\..*$/);
   await removePackages([
-    '@storybook/addon-actions',
-    '@storybook/addon-essentials',
+    '@storybook/addon-docs',
     '@storybook/addon-links',
-    '@storybook/addons',
-    '@storybook/nextjs',
+    '@storybook/nextjs-vite',
     'eslint-plugin-storybook',
     'storybook'
   ]);
   await setScript('storybook');
   await setScript('build-storybook');
 
-  // Edit .eslintrc.json remove storybook plugin
-  const eslintObj = fs.readJsonSync('.eslintrc.json');
-  eslintObj.extends = eslintObj.extends.filter((i) => i !== 'plugin:storybook/recommended');
-  fs.writeJsonSync('.eslintrc.json', eslintObj, { spaces: 4 });
+  const config = fs.readFileSync('eslint.config.mjs', 'utf8');
+  fs.writeFileSync('eslint.config.mjs', config.split('\n').filter(line => !line.includes('storybookConfigs')).join('\n'));
 }
 
 async function removePlaywright() {
@@ -82,11 +76,7 @@ async function removePlaywright() {
   fs.removeSync('tests/integration');
   fs.removeSync('./playwright.config.ts');
   fs.removeSync('./playwright-ct.config.ts');
-  await removePackages([
-    '@playwright/test',
-    '@playwright/experimental-ct-react'
-  ]);
-  await setScript('test');
+  await removePackages(['@playwright/test']);
   await setScript('test:e2e');
   await setScript('test:e2e-open');
   await setScript('e2e-check');
@@ -101,8 +91,8 @@ async function removeJest() {
   await setScript('test:unit');
 }
 
-if (args.includes('storycap') || args.includes('storybook')) {
-  await removeStorycap();
+if (args.some(arg => ['storycap', 'storybook', 'playwright'].includes(arg))) {
+  await removeStoryScreenshots();
 }
 if (args.includes('storybook')) {
   await removeStorybook();
@@ -112,4 +102,15 @@ if (args.includes('playwright')) {
 }
 if (args.includes('jest')) {
   await removeJest();
+}
+
+const { scripts } = fs.readJsonSync('package.json');
+if (args.includes('jest') || args.includes('playwright')) {
+  const tests = ['test:unit', 'test:component', 'test:e2e'].filter(name => scripts[name]);
+  await setScript('test', tests.map(name => `pnpm ${name}`).join(' && '));
+}
+
+if (!scripts.storybook && !scripts['test:component']) {
+  fs.removeSync('vite.config.mts');
+  await removePackages(['vite', 'vite-plugin-svgr']);
 }

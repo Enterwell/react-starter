@@ -1,4 +1,4 @@
-import { makeObservable, observable, action, runInAction } from 'mobx';
+import { makeObservable, observable, actionBound, runInAction } from 'mobx';
 
 import { showDefaultErrorNotification } from '@/services/NotificationsService';
 import { getPokemons } from '@/repositories/PokemonsRepository';
@@ -96,7 +96,7 @@ export default class PokemonsViewModel {
       pageNumber: observable,
       pageSize: observable,
       totalPokemons: observable,
-      loadPokemons: action.bound
+      loadPokemons: actionBound
     });
   }
 

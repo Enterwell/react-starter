@@ -15,5 +15,5 @@ export const workerReady = worker.start({
     url: new URL('msw/mockServiceWorker.js', import.meta.url).href,
     options: { scope: '/' }
   },
-  onUnhandledRequest: 'bypass'
+  onUnhandledFrame: 'bypass'
 });

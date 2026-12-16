@@ -17,8 +17,6 @@
 
 # storybook
 /storybook-static
-
-# storycap
 /.stories-pending
 
 # production
@@ -37,3 +35,7 @@ yarn-error.log*
 .env.development.local
 .env.test.local
 .env.production.local
+
+# generated TypeScript files
+*.tsbuildinfo
+next-env.d.ts

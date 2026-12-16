@@ -1,29 +1,16 @@
 // General imports
 import { test, expect } from '@playwright/test';
 
-// Mocked data
-import mockedSecondDataPage from '@/playwright/mockedData/pokemonsOffset10Limit10.json';
-import mockedFirstDataPage from '@/playwright/mockedData/pokemonsOffset0Limit10.json';
-import { screenshot } from '@/playwright/helpers/PlaywrightHelpers';
+import { screenshot, mockPokemonApi } from '@/playwright/helpers/PlaywrightHelpers';
 
 /**
  * Before each.
  */
 test.beforeEach(async ({ page }) => {
-  await page.route('**/pokemon?offset=0&limit=10', (route) => route.fulfill({
-    status: 200,
-    contentType: 'application/json',
-    json: mockedFirstDataPage
-  }));
-  await page.route('**/pokemon?offset=10&limit=10', (route) => route.fulfill({
-    status: 200,
-    contentType: 'application/json',
-    json: mockedSecondDataPage
-  }));
-
+  await mockPokemonApi(page);
   await page.goto('/pokemons');
 
-  await page.waitForTimeout(3 * 1000);
+  await expect(page.getByTestId('pokemon-item')).toHaveCount(10);
 });
 
 /**
@@ -84,8 +71,6 @@ test.describe('Pokemons page', () => {
     await page.locator('[class*="MuiPaginationItem-previousNext"]')
       .last()
       .click();
-
-    await page.waitForTimeout(3 * 1000);
 
     await expect(page.getByTestId('pokemon-item'))
       .toHaveCount(9);
