@@ -36,7 +36,7 @@ export default defineConfig({
   ],
   webServer: {
     command: `pnpm dev --hostname 127.0.0.1 --port ${PORT}`,
-    env: { PLAYWRIGHT_TEST: '1', NEXT_PUBLIC_API_MOCKING: 'false' },
+    env: { PLAYWRIGHT_TEST: '1', NEXT_PUBLIC_API_MOCKING: 'false', NEXT_PUBLIC_SENTRY_DSN: '' },
     url: baseURL,
     timeout: 120 * 1000
   }
