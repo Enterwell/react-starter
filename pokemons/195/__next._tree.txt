@@ -1,11 +1,11 @@
 :HL["/_next/static/chunks/1sbl4tak7tswv.css","style"]
 :HL["/_next/static/chunks/0wqd71s_u9ne8.css","style"]
+:HL["/_next/static/chunks/0vmv4sl067fzi.css","style"]
 :HL["/_next/static/media/c5f006ccf96c15fe-s.p.0a0h245ktd4x0.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/_next/static/chunks/0ls-tegioa-8o.css","style"]
 :HL["/_next/static/chunks/18ozkl4y1r3mg.css","style"]
 5:[["children",{"s":"__PAGE__","h":160}]]
 4:[["children",{"s":{"n":"pokemonId","t":"d","k":"195","s":[]},"h":96,"c":"$Q5"}]]
 3:[["children",{"s":"(routes)","h":96,"c":"$Q4"}]]
 2:[["children",{"s":"pokemons","h":96,"c":"$Q3"}]]
 1:[["children",{"s":"(routes)","h":96,"c":"$Q2"}]]
-0:{"b":"BWwS2BFbUs41u_IrKzkzG","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"zmtRINAkdco1DrgkCv2wf","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

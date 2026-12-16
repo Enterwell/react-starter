@@ -1,32 +1,35 @@
 1:"$Sreact.fragment"
-2:"/_next/static/chunks/1rbr1hw2bmutp.js"
-3:"/_next/static/chunks/36to7pigplv36.js"
-4:"/_next/static/chunks/0rmt1iqv9hg59.js"
-5:I[72870,["$2","$3","$4"],"Toaster"]
-6:I[9020,["$2","$3","$4"],"default"]
-7:I[46214,["$2","$3","$4"],"default"]
-8:"/_next/static/chunks/0-5vwd0td8xmq.js"
-9:I[8821,["$2","$3","$4","$8"],"default"]
-a:I[49042,["$2","$3","$4"],"default"]
-e:"/_next/static/chunks/0sx9d3tdud0dn.js"
-f:I[3639,["$2","$3","$4","$e"],""]
-10:I[54545,["$2","$3","$4"],"OutletBoundary"]
-11:"$Sreact.suspense"
-13:"ViewportBoundary"
-14:I[54545,["$2","$3","$4"],"$13"]
-16:"MetadataBoundary"
-17:I[54545,["$2","$3","$4"],"$16"]
-19:I[60636,["$2","$3","$4"],"default",1]
+2:"/_next/static/chunks/25x0-761x3ykz.js"
+3:"/_next/static/chunks/0tgoxnpwsiu7v.js"
+4:"/_next/static/chunks/071n500u86z0j.js"
+5:"/_next/static/chunks/16bqf-4y_i3p5.js"
+6:"/_next/static/chunks/2i9r62-v0jqel.js"
+7:I[72870,["$2","$3","$4","$5","$6"],"Toaster"]
+8:I[9020,["$2","$3","$4","$5","$6"],"default"]
+9:I[91270,["$2","$3","$4","$5","$6"],"default"]
+a:I[46214,["$2","$3","$4","$5","$6"],"default"]
+b:"/_next/static/chunks/0-5vwd0td8xmq.js"
+c:I[8821,["$2","$3","$4","$5","$6","$b"],"default"]
+d:I[49042,["$2","$3","$4","$5","$6"],"default"]
+11:"/_next/static/chunks/0sx9d3tdud0dn.js"
+12:I[3639,["$2","$3","$4","$5","$6","$11"],""]
+13:I[54545,["$2","$3","$4","$5","$6"],"OutletBoundary"]
+14:"$Sreact.suspense"
+16:"ViewportBoundary"
+17:I[54545,["$2","$3","$4","$5","$6"],"$16"]
+19:"MetadataBoundary"
+1a:I[54545,["$2","$3","$4","$5","$6"],"$19"]
+1c:I[60636,["$2","$3","$4","$5","$6"],"default",1]
 :HL["/_next/static/chunks/1sbl4tak7tswv.css","style"]
 :HL["/_next/static/media/c5f006ccf96c15fe-s.p.0a0h245ktd4x0.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/chunks/0g2we0lpc2jwa.css","style"]
 :HL["/_next/static/chunks/18ozkl4y1r3mg.css","style"]
-c:X
-d:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","div",null,{"className":"HjZAwW_container","children":[["$","span",null,{"children":"Not much to see here. If you are intereseted in Pokemons, visit"}],["$","$Lf",null,{"href":"/pokemons","className":"HjZAwW_link","data-testid":"pokemons-link","children":"Pokemons page"}]]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0g2we0lpc2jwa.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/0sx9d3tdud0dn.js","async":true,"nonce":"$undefined"}]],["$","$L10",null,{"children":["$","$11",null,{"name":"Next.MetadataOutlet","children":"$@12"}]}]]}],"p":false,"v":null}}]]
-b:[["children",{"s":"(routes)","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L7",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$La",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"gQFIoq_container","children":[["$","h1",null,{"className":"gQFIoq_title","data-testid":"heading","children":"404"}],["$","h2",null,{"className":"gQFIoq_subtitle","children":"Just like Pokemons, this page doesn't exist"}]]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/18ozkl4y1r3mg.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qd"}]]
-0:{"P":null,"c":["",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1sbl4tak7tswv.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/1rbr1hw2bmutp.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/36to7pigplv36.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/0rmt1iqv9hg59.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":["$","body",null,{"className":"WdhloG_className","children":[["$","$L5",null,{"position":"bottom-right","expand":true,"visibleToasts":5,"richColors":true}],["$","$L6",null,{"children":["$","$L7",null,{"parallelRouterKey":"children","error":"$9","errorStyles":[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/18ozkl4y1r3mg.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],"errorScripts":[["$","script","script-0",{"src":"/_next/static/chunks/0-5vwd0td8xmq.js","async":true,"nonce":"$undefined"}]],"template":["$","$La",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"gQFIoq_container","children":[["$","h1",null,{"className":"gQFIoq_title","data-testid":"heading","children":"404"}],["$","h2",null,{"className":"gQFIoq_subtitle","children":"Just like Pokemons, this page doesn't exist"}]]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/18ozkl4y1r3mg.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}]}]]}],"p":false,"v":null},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L14",null,{"children":"$L15"}],["$","$L17",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$11",null,{"name":"Next.Metadata","children":"$L18"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$19",[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1sbl4tak7tswv.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"BWwS2BFbUs41u_IrKzkzG"}
-c:C
-15:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
-1a:I[35010,["$2","$3","$4"],"IconMark"]
-12:null
-18:[["$","title","0",{"children":"React starter"}],["$","meta","1",{"name":"description","content":"Enterwell's template for web apps based on the React and Next.js."}],["$","link","2",{"rel":"icon","href":"/icons/logo.svg","media":"(prefers-color-scheme: light)"}],["$","link","3",{"rel":"icon","href":"/icons/logo-dark.svg","media":"(prefers-color-scheme: dark)"}],["$","$L1a","4",{}]]
+f:X
+10:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","div",null,{"className":"HjZAwW_container","children":[["$","span",null,{"children":"Not much to see here. If you are intereseted in Pokemons, visit"}],["$","$L12",null,{"href":"/pokemons","className":"HjZAwW_link","data-testid":"pokemons-link","children":"Pokemons page"}]]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0g2we0lpc2jwa.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/0sx9d3tdud0dn.js","async":true,"nonce":"$undefined"}]],["$","$L13",null,{"children":["$","$14",null,{"name":"Next.MetadataOutlet","children":"$@15"}]}]]}],"p":false,"v":null}}]]
+e:[["children",{"s":"(routes)","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$La",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$Ld",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"gQFIoq_container","children":[["$","h1",null,{"className":"gQFIoq_title","data-testid":"heading","children":"404"}],["$","h2",null,{"className":"gQFIoq_subtitle","children":"Just like Pokemons, this page doesn't exist"}]]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/18ozkl4y1r3mg.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$f"},"c":"$Q10"}]]
+0:{"P":null,"c":["",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1sbl4tak7tswv.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/25x0-761x3ykz.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/0tgoxnpwsiu7v.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/071n500u86z0j.js","async":true,"nonce":"$undefined"}],["$","script","script-3",{"src":"/_next/static/chunks/16bqf-4y_i3p5.js","async":true,"nonce":"$undefined"}],["$","script","script-4",{"src":"/_next/static/chunks/2i9r62-v0jqel.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":["$","body",null,{"className":"WdhloG_className","children":[["$","$L7",null,{"position":"bottom-right","expand":true,"visibleToasts":5,"richColors":true}],["$","$L8",null,{"children":["$","$L9",null,{"children":["$","$La",null,{"parallelRouterKey":"children","error":"$c","errorStyles":[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/18ozkl4y1r3mg.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],"errorScripts":[["$","script","script-0",{"src":"/_next/static/chunks/0-5vwd0td8xmq.js","async":true,"nonce":"$undefined"}]],"template":["$","$Ld",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"gQFIoq_container","children":[["$","h1",null,{"className":"gQFIoq_title","data-testid":"heading","children":"404"}],["$","h2",null,{"className":"gQFIoq_subtitle","children":"Just like Pokemons, this page doesn't exist"}]]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/18ozkl4y1r3mg.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]]}]}]]}],"p":false,"v":null},"c":"$Qe"},"h":{"r":["$","$1","h",{"children":[null,["$","$L17",null,{"children":"$L18"}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$14",null,{"name":"Next.Metadata","children":"$L1b"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$1c",[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1sbl4tak7tswv.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"zmtRINAkdco1DrgkCv2wf"}
+f:C
+18:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+1d:I[35010,["$2","$3","$4","$5","$6"],"IconMark"]
+15:null
+1b:[["$","title","0",{"children":"React starter"}],["$","meta","1",{"name":"description","content":"Enterwell's template for web apps based on the React and Next.js."}],["$","link","2",{"rel":"icon","href":"/icons/logo.svg","media":"(prefers-color-scheme: light)"}],["$","link","3",{"rel":"icon","href":"/icons/logo-dark.svg","media":"(prefers-color-scheme: dark)"}],["$","$L1d","4",{}]]

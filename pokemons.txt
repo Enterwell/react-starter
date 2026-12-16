@@ -1,43 +1,46 @@
 1:"$Sreact.fragment"
-2:"/_next/static/chunks/1rbr1hw2bmutp.js"
-3:"/_next/static/chunks/36to7pigplv36.js"
-4:"/_next/static/chunks/0rmt1iqv9hg59.js"
-5:I[72870,["$2","$3","$4"],"Toaster"]
-6:I[9020,["$2","$3","$4"],"default"]
-7:I[46214,["$2","$3","$4"],"default"]
-8:"/_next/static/chunks/0-5vwd0td8xmq.js"
-9:I[8821,["$2","$3","$4","$8"],"default"]
-a:I[49042,["$2","$3","$4"],"default"]
-e:"/_next/static/chunks/1ivzz__wuuexx.js"
-f:"/_next/static/chunks/0t7ej_og8qvuf.js"
-10:"/_next/static/chunks/0sxomfvutl4ub.js"
-11:I[78879,["$2","$3","$4","$e","$f","$10"],"default"]
-14:I[55098,["$2","$3","$4"],"ClientPageRoot"]
-15:"/_next/static/chunks/14adrm2ld7a4p.js"
-16:"/_next/static/chunks/2hk-5feum-564.js"
-17:I[27884,["$2","$3","$4","$e","$f","$10","$15","$16"],"default"]
-1a:I[54545,["$2","$3","$4"],"OutletBoundary"]
-1b:"$Sreact.suspense"
-1d:"ViewportBoundary"
-1e:I[54545,["$2","$3","$4"],"$1d"]
-20:"MetadataBoundary"
-21:I[54545,["$2","$3","$4"],"$20"]
-23:I[60636,["$2","$3","$4"],"default",1]
+2:"/_next/static/chunks/25x0-761x3ykz.js"
+3:"/_next/static/chunks/0tgoxnpwsiu7v.js"
+4:"/_next/static/chunks/071n500u86z0j.js"
+5:"/_next/static/chunks/16bqf-4y_i3p5.js"
+6:"/_next/static/chunks/2i9r62-v0jqel.js"
+7:I[72870,["$2","$3","$4","$5","$6"],"Toaster"]
+8:I[9020,["$2","$3","$4","$5","$6"],"default"]
+9:I[91270,["$2","$3","$4","$5","$6"],"default"]
+a:I[46214,["$2","$3","$4","$5","$6"],"default"]
+b:"/_next/static/chunks/0-5vwd0td8xmq.js"
+c:I[8821,["$2","$3","$4","$5","$6","$b"],"default"]
+d:I[49042,["$2","$3","$4","$5","$6"],"default"]
+11:"/_next/static/chunks/1dpqso8u3mchy.js"
+12:"/_next/static/chunks/3d6b8kopl79nq.js"
+13:I[78879,["$2","$3","$4","$5","$6","$11","$12"],"default"]
+14:"$Sreact.suspense"
+15:I[79910,["$2","$3","$4","$5","$6","$11","$12"],"default"]
+18:I[55098,["$2","$3","$4","$5","$6"],"ClientPageRoot"]
+19:"/_next/static/chunks/2iu_5c5qii012.js"
+1a:"/_next/static/chunks/415zbskep2yy0.js"
+1b:I[27884,["$2","$3","$4","$5","$6","$11","$12","$19","$1a"],"default"]
+1e:I[54545,["$2","$3","$4","$5","$6"],"OutletBoundary"]
+20:"ViewportBoundary"
+21:I[54545,["$2","$3","$4","$5","$6"],"$20"]
+23:"MetadataBoundary"
+24:I[54545,["$2","$3","$4","$5","$6"],"$23"]
+26:I[60636,["$2","$3","$4","$5","$6"],"default",1]
 :HL["/_next/static/chunks/1sbl4tak7tswv.css","style"]
 :HL["/_next/static/chunks/0wqd71s_u9ne8.css","style"]
+:HL["/_next/static/chunks/0vmv4sl067fzi.css","style"]
 :HL["/_next/static/media/c5f006ccf96c15fe-s.p.0a0h245ktd4x0.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/_next/static/chunks/1dlb4iu3yleiq.css","style"]
 :HL["/_next/static/chunks/18ozkl4y1r3mg.css","style"]
-c:X
-13:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","$L14",null,{"Component":"$17","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@18","$@19"]}}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1dlb4iu3yleiq.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/14adrm2ld7a4p.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/2hk-5feum-564.js","async":true,"nonce":"$undefined"}]],["$","$L1a",null,{"children":["$","$1b",null,{"name":"Next.MetadataOutlet","children":"$@1c"}]}]]}],"p":false,"v":null}}]]
-12:[["children",{"s":"(routes)","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L7",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$La",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Q13"}]]
-d:[["children",{"s":"pokemons","h":512,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0wqd71s_u9ne8.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/1ivzz__wuuexx.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/0t7ej_og8qvuf.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/0sxomfvutl4ub.js","async":true,"nonce":"$undefined"}]],[["$","$L11",null,{}],["$","$L7",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$La",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]]}],"p":false,"v":null},"c":"$Q12"}]]
-b:[["children",{"s":"(routes)","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L7",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$La",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"gQFIoq_container","children":[["$","h1",null,{"className":"gQFIoq_title","data-testid":"heading","children":"404"}],["$","h2",null,{"className":"gQFIoq_subtitle","children":"Just like Pokemons, this page doesn't exist"}]]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/18ozkl4y1r3mg.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qd"}]]
-0:{"P":null,"c":["","pokemons"],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1sbl4tak7tswv.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/1rbr1hw2bmutp.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/36to7pigplv36.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/0rmt1iqv9hg59.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":["$","body",null,{"className":"WdhloG_className","children":[["$","$L5",null,{"position":"bottom-right","expand":true,"visibleToasts":5,"richColors":true}],["$","$L6",null,{"children":["$","$L7",null,{"parallelRouterKey":"children","error":"$9","errorStyles":[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/18ozkl4y1r3mg.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],"errorScripts":[["$","script","script-0",{"src":"/_next/static/chunks/0-5vwd0td8xmq.js","async":true,"nonce":"$undefined"}]],"template":["$","$La",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"gQFIoq_container","children":[["$","h1",null,{"className":"gQFIoq_title","data-testid":"heading","children":"404"}],["$","h2",null,{"className":"gQFIoq_subtitle","children":"Just like Pokemons, this page doesn't exist"}]]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/18ozkl4y1r3mg.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}]}]]}],"p":false,"v":null},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1e",null,{"children":"$L1f"}],["$","$L21",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1b",null,{"name":"Next.Metadata","children":"$L22"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$23",[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1sbl4tak7tswv.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"BWwS2BFbUs41u_IrKzkzG"}
-c:C
-18:{}
-19:"$13:0:1:d:r:props:children:0:props:serverProvidedParams:params"
-1f:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
-24:I[35010,["$2","$3","$4"],"IconMark"]
-1c:null
-22:[["$","title","0",{"children":"Pokemons"}],["$","meta","1",{"name":"description","content":"Enterwell's template for web apps based on the React and Next.js."}],["$","link","2",{"rel":"icon","href":"/icons/logo.svg","media":"(prefers-color-scheme: light)"}],["$","link","3",{"rel":"icon","href":"/icons/logo-dark.svg","media":"(prefers-color-scheme: dark)"}],["$","$L24","4",{}]]
+f:X
+17:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","$L18",null,{"Component":"$1b","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@1c","$@1d"]}}],[["$","script","script-0",{"src":"/_next/static/chunks/2iu_5c5qii012.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/415zbskep2yy0.js","async":true,"nonce":"$undefined"}]],["$","$L1e",null,{"children":["$","$14",null,{"name":"Next.MetadataOutlet","children":"$@1f"}]}]]}],"p":false,"v":null}}]]
+16:[["children",{"s":"(routes)","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$La",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$Ld",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$f"},"c":"$Q17"}]]
+10:[["children",{"s":"pokemons","h":512,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0wqd71s_u9ne8.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/0vmv4sl067fzi.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/1dpqso8u3mchy.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/3d6b8kopl79nq.js","async":true,"nonce":"$undefined"}]],[["$","$L13",null,{}],["$","$14",null,{"fallback":["$","div",null,{"className":"FD6-YW_container","children":["$","$L15",null,{}]}],"children":["$","$La",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$Ld",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]}]]]}],"p":false,"v":null},"c":"$Q16"}]]
+e:[["children",{"s":"(routes)","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$La",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$Ld",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"gQFIoq_container","children":[["$","h1",null,{"className":"gQFIoq_title","data-testid":"heading","children":"404"}],["$","h2",null,{"className":"gQFIoq_subtitle","children":"Just like Pokemons, this page doesn't exist"}]]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/18ozkl4y1r3mg.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$f"},"c":"$Q10"}]]
+0:{"P":null,"c":["","pokemons"],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1sbl4tak7tswv.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/25x0-761x3ykz.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/0tgoxnpwsiu7v.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/071n500u86z0j.js","async":true,"nonce":"$undefined"}],["$","script","script-3",{"src":"/_next/static/chunks/16bqf-4y_i3p5.js","async":true,"nonce":"$undefined"}],["$","script","script-4",{"src":"/_next/static/chunks/2i9r62-v0jqel.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":["$","body",null,{"className":"WdhloG_className","children":[["$","$L7",null,{"position":"bottom-right","expand":true,"visibleToasts":5,"richColors":true}],["$","$L8",null,{"children":["$","$L9",null,{"children":["$","$La",null,{"parallelRouterKey":"children","error":"$c","errorStyles":[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/18ozkl4y1r3mg.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],"errorScripts":[["$","script","script-0",{"src":"/_next/static/chunks/0-5vwd0td8xmq.js","async":true,"nonce":"$undefined"}]],"template":["$","$Ld",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"gQFIoq_container","children":[["$","h1",null,{"className":"gQFIoq_title","data-testid":"heading","children":"404"}],["$","h2",null,{"className":"gQFIoq_subtitle","children":"Just like Pokemons, this page doesn't exist"}]]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/18ozkl4y1r3mg.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]]}]}]]}],"p":false,"v":null},"c":"$Qe"},"h":{"r":["$","$1","h",{"children":[null,["$","$L21",null,{"children":"$L22"}],["$","$L24",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$14",null,{"name":"Next.Metadata","children":"$L25"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$26",[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1sbl4tak7tswv.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"zmtRINAkdco1DrgkCv2wf"}
+f:C
+1c:{}
+1d:"$17:0:1:d:r:props:children:0:props:serverProvidedParams:params"
+22:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+27:I[35010,["$2","$3","$4","$5","$6"],"IconMark"]
+1f:null
+25:[["$","title","0",{"children":"Pokemons"}],["$","meta","1",{"name":"description","content":"Enterwell's template for web apps based on the React and Next.js."}],["$","link","2",{"rel":"icon","href":"/icons/logo.svg","media":"(prefers-color-scheme: light)"}],["$","link","3",{"rel":"icon","href":"/icons/logo-dark.svg","media":"(prefers-color-scheme: dark)"}],["$","$L27","4",{}]]
