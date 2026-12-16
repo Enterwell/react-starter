@@ -30,6 +30,40 @@ test.beforeEach(async ({ page }) => {
  * Pokemons page tests.
  */
 test.describe('Pokemons page', () => {
+  test('keeps error notifications full size and closes gaps after dismissal', async ({ page }) => {
+    await page.route('**/pokemon?offset=10&limit=10', (route) => route.fulfill({ status: 500 }));
+
+    const notifications = page.locator('[data-sonner-toast]');
+    for (let count = 1; count <= 3; count++) {
+      await page.getByRole('button', { name: 'Go to next page' }).click();
+      await expect(notifications).toHaveCount(count);
+    }
+
+    // Check the stack before hovering, since hovering also expands a collapsed stack.
+    const readStack = () => notifications.evaluateAll((items) => items.map((item, index) => {
+      const style = getComputedStyle(item);
+      const bounds = item.getBoundingClientRect();
+      return {
+        fullSize: bounds.width === parseFloat(style.width),
+        filter: style.filter,
+        opacity: style.opacity,
+        gap: index === 0 ? 0 : Math.round(items[index - 1].getBoundingClientRect().top - bounds.bottom)
+      };
+    }));
+
+    const bottom = { fullSize: true, filter: 'none', opacity: '1', gap: 0 };
+    const gap = await notifications.first().evaluate((item) => parseFloat(getComputedStyle(item).getPropertyValue('--gap')));
+    const above = { ...bottom, gap };
+    await expect.poll(readStack).toEqual([bottom, above, above]);
+
+    await notifications.nth(1).click();
+    await page.mouse.move(0, 0);
+    await expect.poll(readStack).toEqual([bottom, above]);
+
+    await notifications.first().getByRole('button').press('Enter');
+    await expect(notifications).toHaveCount(1);
+  });
+
   /**
    * Testing that the page has list of 10 pokemons and that the first one is correct.
    */

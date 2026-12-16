@@ -1,3 +1,4 @@
+import { Toaster } from 'sonner';
 import { Metadata } from 'next';
 
 import { roboto } from '@/config/fonts';
@@ -45,6 +46,12 @@ export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={roboto.className}>
+        <Toaster
+          position="bottom-right"
+          expand
+          visibleToasts={5}
+          richColors
+        />
         <ThemeRegistry>
           {children}
         </ThemeRegistry>

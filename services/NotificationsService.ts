@@ -1,51 +1,38 @@
-import Noty from 'noty';
-
-// Overrides the default values
-Noty.overrideDefaults({
-  layout: 'bottomRight',
-  theme: 'metroui',
-  timeout: 0
-});
+import { toast } from 'sonner';
 
 export const SUCCESS_TYPE = 'success';
 export const ERROR_TYPE = 'error';
 export const WARNING_TYPE = 'warning';
 export const INFO_TYPE = 'info';
 
+const notifications = {
+  [SUCCESS_TYPE]: toast.success,
+  [ERROR_TYPE]: toast.error,
+  [WARNING_TYPE]: toast.warning,
+  [INFO_TYPE]: toast.info,
+  information: toast.info,
+  alert: toast.message
+};
+
 /**
- * Creates the notification.
+ * Shows a notification and returns a handle for dismissing it.
  *
- * @static
  * @param message Notification message
  * @param type Notification type
- * @returns notification
+ * @param timeout Time in milliseconds before dismissal, or zero to keep the notification open
  */
-function _createNotification(message: string, type: Noty.Type, timeout: number) {
-  // Creats the notification
-  const notification = new Noty({
-    text: message,
-    type,
-    timeout
+export function showNotification(message: string, type: keyof typeof notifications, timeout: number = 0) {
+  const id = notifications[type](message, {
+    duration: timeout > 0 ? timeout : Infinity,
+    className: 'notification',
+    closeButton: true
   });
 
-  // Returns the notification
-  return notification;
-}
-
-/**
- * Shows the notification.
- *
- * @static
- * @param message Notification message
- * @param type Notification type
- * @returns notification
- */
-export function showNotification(message: string, type: Noty.Type, timeout: number = 0) {
-  // Creates and shows the notification
-  const notification = _createNotification(message, type, timeout);
-  notification.show();
-
-  return notification;
+  return {
+    close() {
+      toast.dismiss(id);
+    }
+  };
 }
 
 /**
@@ -85,7 +72,7 @@ export function showWarningNotification(message: string) {
  * Shows the info notification.
  *
  * @static
- * @param messageInfo message
+ * @param message Info message
  * @returns notification
  */
 export function showInfoNotification(message: string) {
