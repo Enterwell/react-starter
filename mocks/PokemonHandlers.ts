@@ -1,4 +1,5 @@
-import { delay, http, HttpResponse, type HttpResponseResolver } from 'msw';
+import { delay } from 'msw/utils/delay';
+import { http, HttpResponse, type HttpResponseResolver } from 'msw/http';
 
 import { type Pokemon, pokemons } from './pokemons';
 

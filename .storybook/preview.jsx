@@ -1,24 +1,15 @@
-// Components import
 import { CssBaseline, ThemeProvider } from '@mui/material';
-import NextAppDirEmotionCacheProvider from '../components/providers/ThemeRegistry/EmotionCache';
 
-// Storycap managed mode decorator import
-import { withScreenshot } from 'storycap';
-
-// MUI theme import
 import theme from '../config/theme';
-
-// Global styles import
-import '../styles/global.scss';
-
-// Font import
 import { roboto } from '../config/fonts';
+import NextAppDirEmotionCacheProvider from '../components/providers/ThemeRegistry/EmotionCache';
+import '../styles/global.scss';
 
 const darkTheme = theme(true);
 
-// Integrating with the MUI by defining a global decorator
+export const tags = ['autodocs'];
+
 export const decorators = [
-  withScreenshot,
   (Story) => (
     <div className={roboto.className}>
       <NextAppDirEmotionCacheProvider options={{ key: 'storybook-mui', prepend: true }}>
@@ -31,8 +22,12 @@ export const decorators = [
   )
 ];
 
+export const initialGlobals = {
+  backgrounds: { value: 'dark' }
+};
+
 export const parameters = {
-  actions: { argTypesRegex: '^on[A-Z].*' },
+  nextjs: { appDirectory: true },
   controls: {
     matchers: {
       color: /(background|color)$/i,
@@ -41,26 +36,10 @@ export const parameters = {
   },
   layout: 'centered',
   backgrounds: {
-    default: darkTheme.palette.mode,
-    values: [
-      {
-        name: darkTheme.palette.mode,
-        value: darkTheme.palette.background.default
-      },
-      // Prettier colors than the default ones (by default only light and dark ones are available)
-      {
-        name: 'twitter',
-        value: '#00aced'
-      },
-      {
-        name: 'facebook',
-        value: '#3b5998'
-      }
-    ]
-  },
-  screenshot: {
-    // Global screenshot parameters go here (e.g. viewport)
-    // Parameters can also be defined for each individual story
-    // See more at https://github.com/reg-viz/storycap#managed-mode
+    options: {
+      dark: { name: 'dark', value: darkTheme.palette.background.default },
+      twitter: { name: 'twitter', value: '#00aced' },
+      facebook: { name: 'facebook', value: '#3b5998' }
+    }
   }
 };

@@ -52,6 +52,7 @@ function PokemonDetailsView({ viewModel }: PokemonDetailsViewProps) {
             <Image
               src={pokemon.image}
               alt={pokemon.name}
+              loading="eager"
               width={250}
               height={250}
             />

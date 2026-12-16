@@ -1,8 +1,4 @@
-// General imports
-import { test, expect } from '@playwright/experimental-ct-react';
-
-// Component import
-import Pagination from '@/components/Pagination/Pagination';
+import { test, expect } from '@playwright/test';
 
 /**
  * Pagination component tests.
@@ -12,7 +8,7 @@ test.describe('Pagination', () => {
    * Testing that the component correctly renders without passing any props.
    */
   test('Shows pagination component with default props', async ({ mount }) => {
-    const component = await mount(<Pagination />);
+    const component = await mount('Pagination');
 
     const navigationItemsCount = await component.locator('[class*=Item-previousNext]').count();
     expect(navigationItemsCount).toBe(2);
@@ -25,7 +21,7 @@ test.describe('Pagination', () => {
    * Testing that the pagination pages can be cycled through by using page buttons.
    */
   test('Can switch between pages using page buttons', async ({ mount }) => {
-    const component = await mount(<Pagination count={2} />);
+    const component = await mount('Pagination', { count: 2 });
 
     await expect(component.locator('[class*=Item-page]').first())
       .toHaveClass(/Mui-selected/);
@@ -49,7 +45,7 @@ test.describe('Pagination', () => {
    * Testing that the pagination pages can be cycled through by using arrow buttons.
    */
   test('Can switch between pages using arrow buttons', async ({ mount }) => {
-    const component = await mount(<Pagination count={2} />);
+    const component = await mount('Pagination', { count: 2 });
 
     await expect(component.locator('[class*=Item-previousNext]').first())
       .toBeDisabled();

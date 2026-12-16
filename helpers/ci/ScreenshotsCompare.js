@@ -2,7 +2,7 @@
 const { basename } = require('path');
 
 const { PNG } = require('pngjs');
-const pixelmatch = require('pixelmatch');
+const { default: pixelmatch } = require('pixelmatch');
 const { ensureDirSync, readFileSync, removeSync, moveSync } = require('fs-extra');
 const { red, green, yellow, white } = require('colorette');
 
@@ -59,10 +59,10 @@ const compare = (approvedPath, pendingPath) => {
         const approvedImg = PNG.sync.read(readFileSync(possibleNew));
         const { width, height } = pendingImg;
 
-        const numDiffPixels = pixelmatch(pendingImg.data, approvedImg.data, null, width, height);
+        const sizeChanged = width !== approvedImg.width || height !== approvedImg.height;
 
         // If the images are not the same, overwrite it.
-        if (numDiffPixels > 0) {
+        if (sizeChanged || pixelmatch(pendingImg.data, approvedImg.data, null, width, height) > 0) {
           logProcess(`\t${yellow(`[≠] ${possibleNewShort}`)}`, () => moveSync(pendingFile, possibleNew, { overwrite: true }));
           numberOfChanges++;
         } else {

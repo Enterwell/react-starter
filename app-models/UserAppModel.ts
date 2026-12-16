@@ -1,4 +1,4 @@
-import { makeObservable, observable, action } from 'mobx';
+import { makeObservable, observable, actionBound } from 'mobx';
 
 import { showDefaultErrorNotification } from '@/services/NotificationsService';
 import { getUser, editUser } from '@/repositories/UsersRepository';
@@ -51,8 +51,8 @@ export default class UserAppModel {
 
     makeObservable(this, {
       user: observable,
-      loadUser: action.bound,
-      editUser: action.bound
+      loadUser: actionBound,
+      editUser: actionBound
     });
   }
 

@@ -61,7 +61,7 @@ function UserInformation({ appModel }: UserInformationProps) {
           variant="standard"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          onKeyPress={(e) => {
+          onKeyDown={(e) => {
             if (e.key === 'Enter') {
               onChangeName();
             }

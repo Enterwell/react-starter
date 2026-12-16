@@ -10,7 +10,9 @@ const createJestConfig = nextJest({
 // For a detailed explanation regarding each configuration property, visit:
 // https://jestjs.io/docs/configuration
 const customJestConfig = {
-  moduleDirectories: ['node_modules', '<rootDir>/'],
+  moduleNameMapper: {
+    '^@/(.*)$': '<rootDir>/../../$1'
+  },
 
   // Automatically clear mock calls, instances and results before every test
   clearMocks: true,

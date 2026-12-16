@@ -1,8 +1,4 @@
-// General imports
-import { test, expect } from '@playwright/experimental-ct-react';
-
-// Component import
-import LoadingContainer from '@/components/LoadingContainer/LoadingContainer';
+import { test, expect } from '@playwright/test';
 
 /**
  * Loading container component tests.
@@ -13,11 +9,7 @@ test.describe('Loading container', () => {
    * without passing any props.
    */
   test('No loading indicator by default', async ({ mount }) => {
-    const component = await mount(
-      <LoadingContainer>
-        Content inside loading container
-      </LoadingContainer>
-    );
+    const component = await mount('LoadingContainer', { children: 'Content inside loading container' });
 
     await expect(component).toHaveText('Content inside loading container');
   });
@@ -26,11 +18,7 @@ test.describe('Loading container', () => {
    * Testing that the loading indicator is show when passing 'true' to 'isLoading' prop.
    */
   test('Loading indicator when the "isLoading" flag is true', async ({ mount }) => {
-    const component = await mount(
-      <LoadingContainer isLoading>
-        Content inside loading container
-      </LoadingContainer>
-    );
+    const component = await mount('LoadingContainer', { isLoading: true, children: 'Content inside loading container' });
 
     await expect(component).toBeEmpty();
 

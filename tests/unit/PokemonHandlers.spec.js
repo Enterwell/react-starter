@@ -1,6 +1,6 @@
 /** @jest-environment node */
 
-import { getResponse } from 'msw';
+import { getResponse } from 'msw/utils/get-response';
 
 import { createPokemonHandlers } from '@/mocks/PokemonHandlers';
 

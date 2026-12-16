@@ -1,17 +1,12 @@
-// Component import
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+
 import InternalServerErrorView from './InternalServerErrorView';
 
-// CSF default export containing metadata about our component
-// Read more at https://storybook.js.org/docs/react/api/csf
-export default {
+const meta = {
   title: 'Pages/InternalServerError',
   component: InternalServerErrorView
-};
+} satisfies Meta<typeof InternalServerErrorView>;
 
-// 'Template' defining how the 'args' map to the component rendering
-function Template() {
-  return <InternalServerErrorView />;
-}
+export default meta;
 
-// View story
-export const View = Template.bind({});
+export const View: StoryObj<typeof meta> = {};

@@ -1,22 +1,16 @@
 // General imports
 import { test, expect } from '@playwright/test';
 
-import mockedPokemonData from '@/playwright/mockedData/pokemonId1.json';
-import { screenshot } from '@/playwright/helpers/PlaywrightHelpers';
+import { screenshot, mockPokemonApi } from '@/playwright/helpers/PlaywrightHelpers';
 
 /**
  * Before each.
  */
 test.beforeEach(async ({ page }) => {
-  await page.route('**/pokemon/1', (route) => route.fulfill({
-    status: 200,
-    contentType: 'application/json',
-    json: mockedPokemonData
-  }));
-
+  await mockPokemonApi(page);
   await page.goto('/pokemons/1');
 
-  await page.waitForTimeout(3 * 1000);
+  await expect(page.getByTestId('pokemon-name')).toBeVisible();
 });
 
 /**
@@ -54,11 +48,11 @@ test.describe('Pokemon details page', () => {
     await expect(page.getByTestId('pokemon-user-name'))
       .toContainText('John Doe');
 
-    await page.getByLabel('Name').type('Matej');
+    await page.getByLabel('Name').fill('Matej');
     await page.getByLabel('Name').press('Enter');
 
     await expect(page.getByLabel('Name'))
-      .toHaveText('');
+      .toHaveValue('');
 
     await expect(page.getByTestId('user-name'))
       .toContainText('Matej');
