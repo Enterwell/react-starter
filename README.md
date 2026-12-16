@@ -64,6 +64,7 @@ If any doubts remain after reading this document, feel free to contact us via [G
 ## Table of contents
 
 * [Quick start](#quick-start)
+  * [Mocking the API locally](#mocking-the-api-locally)
 * [Why React and why Next.js?](#why-react-and-why-nextjs)
 * [Project structure](#project-structure)
   * [Project root files](#project-root-files)
@@ -120,6 +121,42 @@ pnpm dev
 
 For documentation on running the application in other modes, see ['Launching the application' section](#launching-the-application).
 
+### Mocking the API locally
+
+The starter uses the real API by default. To try the Pokémon pages with [Mock Service Worker (MSW)](https://mswjs.io/), set these values in `.env.development.local`. The local path keeps the example writes on your development server even if the worker is disabled.
+
+```dotenv
+NEXT_PUBLIC_API_MOCKING=true
+NEXT_PUBLIC_API_URL=/mock-api/
+```
+
+Start or restart `pnpm dev`, open [the Pokémon list](http://localhost:3000/pokemons) and select a Pokémon to see its details. The first browser request through `HttpService` waits for MSW to start. Look for `[MSW] Mocking enabled` in the browser console. No separate server or worker installation is needed.
+
+Try the full CRUD flow in that tab's console after the list loads.
+
+```js
+const url = '/mock-api/pokemon';
+const write = (target, method, name) => fetch(target, {
+  method,
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ name })
+});
+
+const created = await (await write(url, 'POST', 'charmander')).json();
+const item = `${url}/${created.id}`;
+await write(item, 'PUT', 'charmeleon');
+console.log(await (await fetch(item)).json()); // Updated record
+console.log(await (await fetch(url)).json()); // Includes the new record
+await fetch(item, { method: 'DELETE' });
+console.log((await fetch(item)).status); // 404
+```
+
+* Edit [the initial records](mocks/pokemons.ts) to change the responses. Each tab keeps its own data in memory until a full reload. The list supports `offset` and `limit`. POST and PUT require a non-empty `name`. PUT replaces the record and keeps its ID.
+* In [the worker setup](mocks/browser.ts), change `delayMs` (default 300, use 0 for no delay) or set `errorStatus` to e.g. `503` to fail requests without applying writes. Restore `undefined` for normal responses. Reload after editing.
+* To mock another endpoint, follow [the Pokémon handlers](mocks/PokemonHandlers.ts) and register the handlers in `setupWorker`. Use the same API base URL as `HttpService`, including the trailing slash. Unmatched requests, including images, go to the network. Server-side requests and commands such as `curl` bypass the browser worker.
+
+Remove the two overrides and restart `pnpm dev` to return to the real API. Production builds omit the worker and handlers even when the flag is set.
+
 ### Customizing features
 
 You can remove features you don't plan to use by calling `pnpm feature:remove <FEATURE>`. Feature that can be removed are as following:
@@ -167,6 +204,7 @@ The React starter's root contains all the configuration files of the tools used 
 * `helpers` - a place where all the helpers that exist within the application are stored
 * `hooks` - a place where all custom hooks that exist within the application are stored
 * `mappers` - a place where all the mappers that exist within the application are stored
+* `mocks` - development API handlers, sample data and browser worker setup
 * `models` - a place where all the models that exist within the application are stored
 * `public` - a place where all the static resources of the application are stored (e.g. images, SVGs and files that can be downloaded through the application)
 * `repositories` - a place where all the repositories that exist within the application are stored

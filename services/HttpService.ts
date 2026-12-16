@@ -61,7 +61,11 @@ async function _request(method: HttpMethod, url: string, data?: any, headers?: R
     };
   }
 
-  // Makes the post request
+  if (process.env.NODE_ENV === 'development' && process.env.NEXT_PUBLIC_API_MOCKING === 'true' && typeof window !== 'undefined') {
+    const { workerReady } = await import('@/mocks/browser');
+    await workerReady;
+  }
+
   return axios(request);
 }
 
