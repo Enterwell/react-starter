@@ -1,0 +1,1 @@
+{"version":3,"sources":["turbopack:///turbopack:///[project]/views/IndexView/IndexView.module.scss"],"sourcesContent":[".container {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  width: 100%;\n  height: 100%;\n  font-size: 24px;\n\n  .link {\n    margin-left: 6px;\n  }\n}"],"names":[],"mappings":"AAAA,+GAQE"}

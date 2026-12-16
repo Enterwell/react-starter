@@ -1,0 +1,3 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,8821,a=>{"use strict";var b=a.i(47847),c=a.i(68439);function d(){return(0,b.jsxs)("div",{className:c.default.container,children:[(0,b.jsx)("h1",{className:c.default.title,"data-testid":"heading",children:"500"}),(0,b.jsx)("h2",{className:c.default.subtitle,children:"Ooops, something went wrong"})]})}a.s(["default",0,function(){return(0,b.jsx)(d,{})}],8821)},68439,a=>{a.v({container:"_uo4Pa_container",subtitle:"_uo4Pa_subtitle",title:"_uo4Pa_title"})}]);
+
+//# sourceMappingURL=2xhvhewjprxeo.js.map
