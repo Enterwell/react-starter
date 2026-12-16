@@ -15,12 +15,8 @@ function subscribe(onChange: () => void) {
 }
 
 function getUserName() {
-  try {
-    const user = getLocalStorageItem<{ name: string }>('user');
-    return typeof user?.name === 'string' && user.name ? user.name : defaultName;
-  } catch {
-    return defaultName;
-  }
+  const user = getLocalStorageItem<{ name?: unknown }>('user');
+  return typeof user?.name === 'string' && user.name.trim() ? user.name : defaultName;
 }
 
 export function setUserName(name: string) {

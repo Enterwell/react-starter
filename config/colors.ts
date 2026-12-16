@@ -1,6 +1,3 @@
-/**
- * Colors object.
- */
 const colors = {
   primary: '#29854d',
   secondary: {

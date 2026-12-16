@@ -11,7 +11,6 @@ export default defineConfig({
     command: 'pnpm exec vite --host 127.0.0.1 --port 3100 --strictPort',
     url: baseURL
   },
-  /* Configure projects for major browsers */
   projects: [
     {
       name: 'chromium',

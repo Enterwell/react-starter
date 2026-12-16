@@ -3,12 +3,11 @@ import { defineConfig, devices } from '@playwright/test';
 const PORT = process.env.TEST_PORT || 3000;
 const baseURL = `http://127.0.0.1:${PORT}`;
 
-/**
- * @see https://playwright.dev/docs/test-configuration
- */
 export default defineConfig({
   retries: 2,
   testDir: './tests/integration',
+  snapshotPathTemplate: '.playwright-approved/{arg}-{projectName}{ext}',
+  updateSnapshots: 'none',
   timeout: 30 * 1000,
   fullyParallel: true,
   expect: {
@@ -19,7 +18,6 @@ export default defineConfig({
     headless: true,
     actionTimeout: 5 * 1000
   },
-  /* Configure projects for major browsers */
   projects: [
     {
       name: 'chromium',
@@ -27,7 +25,11 @@ export default defineConfig({
     },
     {
       name: 'firefox',
-      use: { ...devices['Desktop Firefox'] }
+      use: {
+        ...devices['Desktop Firefox'],
+        // History from other tests can change link colors in Firefox screenshots.
+        launchOptions: { firefoxUserPrefs: { 'layout.css.visited_links_enabled': false } }
+      }
     },
     {
       name: 'webkit',

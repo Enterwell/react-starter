@@ -9,7 +9,7 @@
 </h1>
 
 <div align="center">
-  <p>Enterwell's template for web apps based on the React and Next.js.</p>
+  <p>Enterwell’s starter for React and Next.js applications.</p>
   <div>
 
   [![CI](https://github.com/Enterwell/react-starter/actions/workflows/CI.yml/badge.svg?branch=main)](https://github.com/Enterwell/react-starter/actions/workflows/CI.yml)
@@ -24,7 +24,7 @@
     <a href="https://www.typescriptlang.org/" target="_blank">
       <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="typescript" width="30" />
     </a>
-    <a href="https://reactjs.org/" target="_blank">
+    <a href="https://react.dev/" target="_blank">
       <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original-wordmark.svg" alt="react" width="30" />
     </a>
     <a href="https://nextjs.org/" target="_blank">
@@ -50,19 +50,16 @@
 
 ## Introduction
 
-This document represents the official React starter documentation. React starter was created due to the desire to unify all React projects that we will develop in the future. This document will therefore explain and list out the following conclusions that the Enterwell elders agreed on after several multi-hour meetings:
+This starter demonstrates a Next.js App Router application with strict TypeScript, Material UI, API queries, URL-based pagination and saved preferences. Use the Pokémon demo to explore those conventions before replacing it with your own routes.
 
-* application architecture
-* organization of the project files and folders
-* recommendation of npm packages that have proven useful in the past
-
-If any doubts remain after reading this document, feel free to contact us via [GH Issues](https://github.com/Enterwell/react-starter/issues).
+Report problems or suggest changes in [GitHub Issues](https://github.com/Enterwell/react-starter/issues).
 
 ## Table of contents
 
 * [Quick start](#quick-start)
   * [Mocking the API locally](#mocking-the-api-locally)
   * [Logging with Sentry](#logging-with-sentry)
+  * [Customizing features](#customizing-features)
 * [Why React and why Next.js?](#why-react-and-why-nextjs)
 * [Project structure](#project-structure)
   * [Project root files](#project-root-files)
@@ -98,28 +95,21 @@ Use [Node.js](https://nodejs.org/) 24.9 or newer. CI uses Node.js 26. Install th
 npm install --global pnpm@12.29.0
 ```
 
-Now you can setup the application without any hassle using the following command
+Create a project from this template.
 
 ```bash
 pnpm create next-app -e https://github.com/Enterwell/react-starter
 ```
 
-From the project directory, create a local configuration and install the browsers used by Playwright.
+If you cloned the repository directly, run `pnpm install --frozen-lockfile` first. From the project directory, copy the example configuration, install the Playwright browsers and start the development server.
 
 ```bash
 cp .env.local.example .env.local
 pnpm exec playwright install --with-deps
-```
-
-And success, you are ready to rumble!
-
-Once in the project directory, you can start the `development` version of the application using the command
-
-```bash
 pnpm dev
 ```
 
-For documentation on running the application in other modes, see ['Launching the application' section](#launching-the-application).
+Open [localhost:3000](http://localhost:3000). See [Launching the application](#launching-the-application) for production builds and static exports.
 
 ### Mocking the API locally
 
@@ -187,9 +177,7 @@ You can remove features you don't plan to use by calling `pnpm feature:remove <F
 
 ## Why React and why Next.js?
 
-[React](https://reactjs.org/) is one of many JavaScript libraries and frameworks that aim to make building user interfaces easier. React is Facebook's project, which ensures a certain certainty that this is not just another buzzword technology that will be forgotten in a month. Why was React chosen for application development, and not, say, Vue or Angular, I do not know, but since it turned out to be quite easy and fast to develop applications with it, there was no need to change.
-
-[Next.js](https://nextjs.org/) is one of React frameworks that we relatively recently decided to use together with React. Its use makes it easier to configure projects (without having to mess around with [webpack](https://webpack.js.org/)), provides support for pre-rendering pages, and more.
+[React](https://react.dev/) provides the component model and hooks. The [Next.js App Router](https://nextjs.org/docs/app) adds file-based routing, layouts, server rendering and static export. The demo keeps metadata and static route generation on the server and uses client components for interactive pages.
 
 ## Project structure
 
@@ -197,7 +185,9 @@ The React starter's root contains all the configuration files of the tools used 
 
 ### Project root files
 
-* `eslint.config.mjs` - defines [ESLint](https://eslint.org/) rules and ignored files
+* `.editorconfig` - sets two-space indentation, LF line endings and a final newline
+* `eslint.config.mjs` - defines [ESLint](https://eslint.org/) rules, including formatting with `@stylistic` and type-only imports
+* `tsconfig.json` - enables strict TypeScript checks and maps `@/` to the project root
 * `pnpm-workspace.yaml` - configures dependency resolution and allowed install scripts
 * `.gitignore` - used for defining files which changes [Git](https://git-scm.com/) will not track
 * `package.json` - used for defining packages used in the application (so-called `dependencies` and `devDependencies`)
@@ -216,13 +206,13 @@ The React starter's root contains all the configuration files of the tools used 
 ### Project root folders
 
 * `.storybook` - a folder used for [Storybook](https://storybook.js.org/) configuration which contains various configuration files
-* `.stories-approved` - a place where images of all of the defined `Storybook` stories are stored
-* `.playwright-approved` - a place where all Playwright screenshots are stored
+* `.stories-approved` - approved Chromium screenshots for Storybook stories
+* `.playwright-approved` - approved end-to-end screenshots for each browser
 * `app` - a folder which Next.js uses for its [file-system based app router](https://nextjs.org/docs/app/building-your-application/routing#roles-of-folders-and-files)
 * `components` - shared UI components used across pages
 * `config` - a place where the various configuration files, used by the application itself, are stored (e.g. internationalization configuration, MUI themes, Next.js fonts or something else)
 * `playwright` - a place where Playwright related files are stored
-* `helpers` - a place where all the helpers that exist within the application are stored
+* `helpers` - scripts for removing optional starter features
 * `hooks` - a place where all custom hooks that exist within the application are stored
 * `mocks` - development API handlers, sample data and browser worker setup
 * `public` - a place where all the static resources of the application are stored (e.g. images, SVGs and files that can be downloaded through the application)
@@ -269,159 +259,72 @@ The shared layout renders the name field above both pages. [useUserName](hooks/u
 
 The App Router renders `app/not-found.tsx` for unknown routes and `app/error.tsx` for errors caught by the route's error boundary.
 
-We use [Storybook](https://storybook.js.org/docs/react/get-started/introduction) to develop shared components and pages in isolation. For example, the stories in `app/error.stories.tsx` and `app/not-found.stories.tsx` let us preview the error pages without triggering an error in the application.
-
-In order to add new component to `Storybook` it is necessary to define a [story](https://storybook.js.org/docs/react/get-started/whats-a-story) file within the same folder as the component file, which can be identified by the `.stories.tsx` extension. You can read up on how to write a story [here](https://storybook.js.org/docs/react/writing-stories/introduction#how-to-write-stories).
-
-Starting the `Storybook` UI interface is done with the command
-
-```bash
-pnpm storybook
-```
-
-This command will start `Storybook` locally and output the address at which the process is running. Depending on your system configuration, the address will automatically be opened in a new browser tab.
-
-If you don't plan to use Storybook you can remove it using `pnpm feature:remove storybook`. This also removes the Storybook screenshot checks.
+Run `pnpm storybook` to preview components in isolation. Put each [story](https://storybook.js.org/docs/writing-stories) in a `.stories.tsx` file next to the component. For example, [the error page story](app/error.stories.tsx) renders the fallback without triggering an application error.
 
 ## Styles
 
-Keep `.module.scss` files next to their page or component. For example, a page imports its styles from `./page.module.scss`. Put global styles and shared colors in `styles`.
+Keep each `.module.scss` file next to its page or component. Put global rules in [styles/global.scss](styles/global.scss). Define colors in [config/colors.ts](config/colors.ts) and map them to the MUI palette in [config/theme.ts](config/theme.ts). Use the generated CSS variables such as `var(--mui-palette-primary-main)` in SCSS.
+
+[ThemeRegistry](components/providers/ThemeRegistry/ThemeRegistry.tsx) uses MUI’s [AppRouterCacheProvider](https://mui.com/material-ui/integrations/nextjs/) to collect server-rendered styles. The `mui` CSS layer lets unlayered module styles override component defaults.
 
 ## Naming
 
-Naming is something that always provokes controversy because most of us have some style of our own that we prefer. Even while negotiating this React starter there were such problems, and everyone was wanting to have it their own way. It was difficult and the creators of React were not very helpful as there is no official convention. Observing other React projects, we came to the decisions described below.
-
 ### Naming folders
 
-* When naming folders in the root folder, `kebab-case` is used (all words are written in lower case and are separated by a hyphen)
-* When naming folders in subfolders, `PascalCase` is used (all words are capitalized and are not separated from each other)
-* Exceptions to the previous rules are subfolders of `app` and `public` folders which are also written with `kebab-case`
+Use lowercase names for top-level folders and route segments. Separate words with hyphens. Keep Next.js conventions for route groups such as `(routes)` and dynamic segments such as `[pokemonId]`. Name a component's folder after the component, for example `components/UserInformation`.
 
 ### Naming files
 
-* Configuration files in the root folder are not subject to any rules but are written in the form required by the tools that use them
-* All files in `app` and `styles` folders are written with `kebab-case`
-* All files that represent React components and files from which a class or more functions are `exported` are written with `PascalCase`
-* Files from which a class instance or an object is `exported` are written in `camelCase` (the first word is written in lower case, the rest in uppercase and they are not separated from each other)
-* Files of "local" styles are written with `PascalCase` with extension `.module.scss`
-* Files from the `public` folder are not subject to any rules
+* Use the filenames expected by Next.js and other tools, such as `page.tsx`, `layout.tsx` and `eslint.config.mjs`.
+* Use PascalCase for components and services, such as `UserInformation.tsx` and `PokemonService.ts`.
+* Use camelCase for hooks and utility modules, such as `useDarkMode.ts` and `pagination.ts`.
+* Match the file being styled, documented or tested with a suffix such as `page.module.scss`, `Pagination.stories.tsx` or `PokemonService.spec.js`.
 
 ## Testing
 
-By writing tests we achieve automated checks that everything in the application is working properly. Automated tests are useful because you don't have to manually test all the functionalities every time something changes in the application. All of our tests are written inside the `tests` folder in the project root.
-
-We have selected both [Jest](https://jestjs.io/) and [Playwright](https://playwright.dev/) as the most suitable libraries for testing the application. When we talk about application testing, we can divide all tests into three different logical levels.
-
-If you don't plan to use testing that is configured as a part of this starter - use `pnpm feature:remove playwright jest` to remove everything related to these tests.
+Run `pnpm test` for unit, component and end-to-end tests. The visual comparisons have separate commands so you can run functional tests on any supported platform. To remove both test frameworks, use `pnpm feature:remove playwright jest`.
 
 ### Unit testing
 
-Unit testing is different from other testing methods because it consists of testing isolated parts of the source code, testing the code and logic. We use them in the application to test `services` and `helpers` or any other JavaScript code when there is some advanced logic. We will never use unit tests, or any other testing method, for testing third-party code directly, because if we depend on a certain package, we must be able to assume that it will work properly.
-
-Unit tests are written inside the `tests/unit` folder. There is only 1 unit test currently written in the application. It can be recognized by the `spec.js` extension. `LocalStorageService.spec.js` is testing the corresponding `LocalStorageService.js` service.
-
-Unit tests can be run directly from the command line using the command
-
-```bash
-pnpm test:unit
-```
+Run `pnpm test:unit` for the Jest suites in [tests/unit](tests/unit). For example, [LocalStorageService.spec.js](tests/unit/LocalStorageService.spec.js) checks how [LocalStorageService.ts](services/LocalStorageService.ts) handles missing, invalid and inaccessible values.
 
 ### Component testing
 
-Component testing is conceptually the same as unit testing, except that instead of functions, we test components. We want to write these tests because the number of components can very easily reach a large number. Now, after each change in the source code, it becomes almost impossible to check all of their states to see if they still behave as expected.
-
-Component tests live in `tests/component`. Register components in `playwright/index.tsx` and use Playwright’s `mount` fixture with the component name and props. Playwright starts the test gallery with Vite.
-
-Component tests can be run directly from the command line using the command
-
-```bash
-pnpm test:component
-```
-
-or a UI can be opened through which they can be manually run. The UI is opened by using the command
-
-```bash
-pnpm test:component-open
-```
+Run `pnpm test:component` or `pnpm test:component-open` for the Playwright UI. Register components in [playwright/index.tsx](playwright/index.tsx) and use the `mount` fixture in [tests/component](tests/component). Playwright starts the component gallery with Vite. Prefer locators based on accessible roles and names, as in the [pagination tests](tests/component/Pagination.spec.tsx).
 
 ### E2E (end-to-end) testing
 
-E2E or end-to-end tests are used to verify that the application is working as a whole. They confirm big features and even entire pages. Most often, they "survive" refactoring because, despite refactoring, application still needs to work as expected. They represent how users use the application and give us the most confidence that the application is working properly.
+Run `pnpm test:e2e` or `pnpm test:e2e-open` to exercise the App Router pages in Chromium, Firefox and WebKit. [Playwright](playwright.config.ts) starts Next.js and disables development API mocking and Sentry. [The test routes](playwright/helpers/PlaywrightHelpers.ts) serve local API responses and a fixed image so the tests can run independently of the Pokémon CDN.
 
-End-to-end tests for the App Router pages live in `tests/integration` and use the `.spec.ts` extension.
+| Command | Behavior |
+| --- | --- |
+| `pnpm e2e-check` | Run the end-to-end tests with screenshot comparisons enabled. |
+| `pnpm e2e-update` | Write new or changed baselines for the selected tests in `.playwright-approved`. |
+| `pnpm stories-check` | Build Storybook and compare all story screenshots in Chromium. |
+| `pnpm stories-update` | Build Storybook and update the selected baselines in `.stories-approved`. |
 
-End-to-end tests can be run directly from the command line using the command
+Use [Playwright screenshot assertions](https://playwright.dev/docs/test-snapshots) in the test itself. The project name goes into the file name automatically for end-to-end tests.
 
-```bash
-pnpm test:e2e
+```ts
+await expect(page).toHaveScreenshot(['PokemonsPage', 'pokemonList.png']);
 ```
 
-or a UI can be opened through which they can be manually run. The UI is opened by using the command
+Both check commands fail on missing or changed baselines and leave approved files untouched. Inspect the results in `test-results/` or the `playwright-results` artifact on failed CI runs. CI uses Linux and never commits screenshots to the PR.
 
-```bash
-pnpm test:e2e-open
-```
-
-Various different commands were shown that can run each testing method separately from each other. This can be useful if we want to focus on one type of tests without running others. But we can also run all of the tests at once by using the command
-
-```bash
-pnpm test
-```
-
-In end-to-end tests, we can use `Playwright`'s handy [screenshot](https://playwright.dev/docs/screenshots) command. Using this command we can generate a screenshot of the application under test at any desired moment. This can make it easier for us to review PRs and all future changes.
-
-The command accepts many parameters for image format, clip area, quality, etc.
-
-We have defined our own `screenshot` function that wrapps the `Playwright's` in the `playwright/helpers/PlaywrightHelpers.ts` module. The reasoning behind the wrapper was to normalize the directory that will contain the screenshots so we can use it later in our CI (*continuous integration*) pipeline. Our wrapper stores the screenshots in the root `.playwright-pending` directory following the hierarchy:
-
-```
-.playwright-pending
-├── <test_file_name>
-│   ├── <screenshot_name>-<browser_name>.png
-│   └── ...
-...
-```
-
-An example of calling the screenshot command:
-
-```bash
-...
-test('shows the Pokemons data', async ({ page, browserName }) => {
-    await screenshot(page, browserName, __filename, 'pokemonList');
-});
-...
-```
-
-We have also defined the following script within `project.json`
-
-```bash
-pnpm e2e-check
-```
-
-which runs our custom logic contained in the `ScreenshotsCompare` helper.
-
-The `.github/workflows/CI.yml` workflow runs this script on PRs targeting `main` and `feature/**`. For branches in the same repository it commits screenshot changes to the PR branch.
-
-This gives us an easy way to get a visual comparison of the tests that have changed when reviewing the PRs.
-
-#### Interactive testing using the Playwright's test generator
-
-By using `Playwright` as our end-to-end testing tool we have been given an option to extend existing or create new tests entirely by [clicking and recording interactions against the running application](https://playwright.dev/docs/codegen).
+For an intentional change, run the matching update command in the same environment as CI and review the PNG diff before committing it. You can limit an update to a single test file and browser with `pnpm e2e-update PokemonsPage --project=chromium`. Other baselines stay untouched. When removing a test or story, delete its obsolete baseline files in the same change.
 
 ## Packages
 
-By looking at `package.json` you can get an idea of some of the packages used. The React starter includes only the basic packages that we think will always be used in the application, but there is also a whole set of other packages that are used as needed.
-
-One of the questions that come up when adding packages is whether they should be added as `dependencies` or as `devDependencies`. The limit is blurry, but let's say that only the packages without which the application can not work on production should be added as `dependencies`, while `devDependencies` should only include packages used during development. You don't need to worry so much about it, because the applications we develop will work properly regardless of that.
+[package.json](package.json) lists runtime dependencies under `dependencies` and development, build and test tools under `devDependencies`.
 
 ### Default packages
 
-The following are packages that have been added to the project by default and will most likely be used in the application. If it turns out that there is no need for some of them, they can be removed freely. Note: packages that are tools to help the development and the build of the application (`babel`, `eslint`, `next`, etc.) are not described.
-
-* [`react`](https://reactjs.org/) / [`react-dom`](https://reactjs.org/docs/react-dom.html) - library which role has already been described and which name is in the name of the starter, which implies that it is impossible not to use
+* [`react`](https://react.dev/) and [`react-dom`](https://react.dev/reference/react-dom) - UI components and DOM rendering
+* [`next`](https://nextjs.org/) - routing, server rendering and static export
+* [`@mui/material-nextjs`](https://mui.com/material-ui/integrations/nextjs/) - integrates MUI with the App Router
 * [`@tanstack/react-query`](https://tanstack.com/query/latest/docs/framework/react/overview) - fetches and caches API data
 * [`nuqs`](https://nuqs.dev/) - manages typed URL search parameters
-* [`playwright`](https://playwright.dev/) - library that allows you to write tests for the application
+* [`@playwright/test`](https://playwright.dev/) - component, end-to-end and visual tests
 * [`@mui/material`](https://mui.com/) / [`@mui/icons-material`](https://mui.com/components/material-icons/) - a collection of React components and icons that allows us not to reinvent the wheel by writing our own buttons, inputs and other components
 * [`sonner`](https://sonner.emilkowal.ski/) - displays notifications through [NotificationsService](./services/NotificationsService.ts)
 * [`@sentry/nextjs`](https://docs.sentry.io/platforms/javascript/guides/nextjs/) - [logging and error reporting](#logging-with-sentry)
@@ -429,22 +332,21 @@ The following are packages that have been added to the project by default and wi
 
 ### Additional packages
 
-Since the goal of this starter is not to bloat or overload it with all the possible packages that could be used, many of them will need to be added as needed. The following is a list of packages that are recommended for use if the described functionality of the application provided by that package is needed.
+Add these only when the application needs them.
 
-If none of the following packages meet your wishes and demands, you need to add a new one of your choice. [npm](https://www.npmjs.com/) is a place where you can find packages for everything.
+* [`@enterwell/react-form-validation`](https://github.com/Enterwell/react-form-validation) - form validation
+* [`@enterwell/enum-helper`](https://github.com/Enterwell/js-enum-helper) - enum utilities
+* [`@mui/lab`](https://mui.com/material-ui/about-the-lab/) - experimental MUI components
+* [`@mui/x-date-pickers`](https://mui.com/x/react-date-pickers/) - date and time inputs
+* [`i18next`](https://www.i18next.com/) and [`react-i18next`](https://react.i18next.com/) - internationalization
 
-* [`@enterwell/react-form-validation`](https://github.com/Enterwell/react-form-validation) - our own, "homemade" package for working with React forms that primarily allows for their easy validation
-* [`@enterwell/enum-helper`](https://github.com/Enterwell/js-enum-helper) - another "homemade" package that makes it easier to work with enums
-* [`@mui/lab`](https://mui.com/components/about-the-lab/) - an additional collection of MUI components that have not yet become an integral part of the core collection
-* [`@material-ui/pickers`](https://material-ui-pickers.dev/) - a collection of time and date picker components also developed by the MUI (formerly known as Material-UI) team
-* [`i18next`](https://www.i18next.com/) / [`react-i18next`](https://react.i18next.com/) - framework for internalization of applications with minimal overhead
-* [`moment`](https://momentjs.com/) - library that makes it easier to work with dates and times
+Use `Intl.DateTimeFormat` for localized date and time formatting. For date arithmetic, consider [`date-fns`](https://date-fns.org/).
 
 ## Dependency updates with Renovate
 
 We use [Renovate](https://docs.renovatebot.com/) to keep npm packages and GitHub Actions up to date. Renovate opens pull requests against `main` and updates `pnpm-lock.yaml` when package versions change. [`renovate.json`](renovate.json) limits routine updates to six new pull requests per hour and enables the Dependency Dashboard, where you can review pending updates.
 
-If a Renovate app or service already manages your repository, skip both examples. Otherwise, choose one setup below. Both examples schedule a daily check at 03:15 UTC. If you use a different default branch, replace `main` in `renovate.json` and in the Azure schedule if applicable.
+If a Renovate app or service already manages your repository, skip both examples. Otherwise, choose one setup below. Both examples schedule a daily check at 03:15 UTC. If you use a different default branch, replace `main` in the `baseBranchPatterns` array in `renovate.json` and in the Azure schedule if applicable.
 
 ### Configure Renovate using GitHub Actions
 
@@ -507,43 +409,21 @@ In **Pipelines → New pipeline**, select **Azure Repos Git**, choose your repos
 
 ## Storybook screenshots
 
-Run the screenshot check with Chromium installed.
-
-```bash
-pnpm stories-check
-```
-
-The check builds Storybook, reads its story index and captures each story with Playwright. It compares the PNGs in `.stories-pending` with `.stories-approved` and updates the approved files. Review those changes in the PR. To remove just this check, use `pnpm feature:remove storycap`.
+With Chromium installed, run `pnpm stories-check`. The [test](tests/stories/screenshots.spec.ts) reads the built Storybook index and compares each story with its approved PNG. For an intentional change, use `pnpm stories-update` and review the changes as described in [Testing](#testing). Use `pnpm feature:remove storycap` to remove only Storybook screenshot testing.
 
 ## Launching the application
 
-There are several commands with which you can launch the application and it all depends on whether you want it to run in `development` or `production` mode.
+| Command | Purpose |
+| --- | --- |
+| `pnpm dev` | Start the development server at [localhost:3000](http://localhost:3000). |
+| `pnpm lint` | Check code style, imports and accessibility rules. |
+| `pnpm typecheck` | Generate Next.js route types and run strict TypeScript checks. |
+| `pnpm build` | Create the production build. |
+| `pnpm start` | Serve the production build at [localhost:3000](http://localhost:3000). |
 
-Starting the application in `development` mode is done with the command
+The `tsc` executable comes from TypeScript 7, installed as `typescript7`. The `typescript` alias provides the TypeScript 6 compiler API for Storybook and ESLint.
 
-```bash
-pnpm dev
-```
-
-Run `pnpm lint` and `pnpm typecheck` to check the source. The `tsc` executable comes from TypeScript 7, installed as `typescript7`. The `typescript` alias provides the TypeScript 6 compiler API for Storybook and ESLint.
-
-When application development is complete, the application needs to be `built`. `Building` the application is done using the command
-
-```bash
-pnpm build
-```
-
-When you have successfully `built` your application, you can start the `production` version using the command
-
-```bash
-pnpm start
-```
-
-Whether running in `development` or `production` mode, application is available at [http://localhost:3000](http://localhost:3000).
-
-</br>
-
-Exporting your application to static HTML, which can then be run standalone without the need of a `Node.js` server is done using the command
+For static hosting, run the export command.
 
 ```bash
 pnpm export
@@ -557,8 +437,7 @@ Before deploying the application, make sure that all the tasks from the list bel
 
 * Check image optimization in `next.config.js`
 * Change application's name in the `package.json`
-* Change application's metadata in the `app/layout.jsx` and several pages where the specific page titles are given
+* Change application's metadata in the `app/layout.tsx` and several pages where the specific page titles are given
 * Remove the example Pokémon routes, service and mocks when replacing the demo with your application
-* Remove all `TODO_delete_this_later` files and empty folders
 * Customize error pages
-* Make sure that the correct API URL is available to the application through the `NEXT_PUBLIC_API_URL` environmental variable (`https://localhost:5001/v1/` is the default)
+* Make sure that the correct API URL is available to the application through the `NEXT_PUBLIC_API_URL` environment variable (`https://localhost:5001/v1/` is the default)

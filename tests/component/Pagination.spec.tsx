@@ -1,81 +1,39 @@
 import { test, expect } from '@playwright/test';
 
-/**
- * Pagination component tests.
- */
 test.describe('Pagination', () => {
-  /**
-   * Testing that the component correctly renders without passing any props.
-   */
-  test('Shows pagination component with default props', async ({ mount }) => {
+  test('shows a single page by default', async ({ mount }) => {
     const component = await mount('Pagination');
 
-    const navigationItemsCount = await component.locator('[class*=Item-previousNext]').count();
-    expect(navigationItemsCount).toBe(2);
-
-    const pageCount = await component.locator('[class*=Item-page]').count();
-    expect(pageCount).toBe(1);
+    await expect(component.getByRole('button')).toHaveCount(3);
+    await expect(component.getByRole('button', { name: 'page 1' })).toHaveAttribute('aria-current', 'page');
+    await expect(component.getByRole('button', { name: 'Go to previous page' })).toBeDisabled();
+    await expect(component.getByRole('button', { name: 'Go to next page' })).toBeDisabled();
   });
 
-  /**
-   * Testing that the pagination pages can be cycled through by using page buttons.
-   */
-  test('Can switch between pages using page buttons', async ({ mount }) => {
+  test('selects a page by number', async ({ mount }) => {
     const component = await mount('Pagination', { count: 2 });
+    const first = component.getByRole('button', { name: /page 1$/ });
+    const second = component.getByRole('button', { name: /page 2$/ });
 
-    await expect(component.locator('[class*=Item-page]').first())
-      .toHaveClass(/Mui-selected/);
-
-    await expect(component.locator('[class*=Item-page]').nth(1))
-      .not
-      .toHaveClass(/Mui-selected/);
-
-    await component.locator('[class*=Item-page]').nth(1)
-      .click();
-
-    await expect(component.locator('[class*=Item-page]').first())
-      .not
-      .toHaveClass(/Mui-selected/);
-
-    await expect(component.locator('[class*=Item-page]').nth(1))
-      .toHaveClass(/Mui-selected/);
+    await expect(first).toHaveAttribute('aria-current', 'page');
+    await expect(second).not.toHaveAttribute('aria-current', 'page');
+    await second.click();
+    await expect(first).not.toHaveAttribute('aria-current', 'page');
+    await expect(second).toHaveAttribute('aria-current', 'page');
   });
 
-  /**
-   * Testing that the pagination pages can be cycled through by using arrow buttons.
-   */
-  test('Can switch between pages using arrow buttons', async ({ mount }) => {
+  test('disables arrow buttons at the first and last pages', async ({ mount }) => {
     const component = await mount('Pagination', { count: 2 });
+    const previous = component.getByRole('button', { name: 'Go to previous page' });
+    const next = component.getByRole('button', { name: 'Go to next page' });
 
-    await expect(component.locator('[class*=Item-previousNext]').first())
-      .toBeDisabled();
-
-    await expect(component.locator('[class*=Item-previousNext]').last())
-      .not
-      .toBeDisabled();
-
-    await expect(component.locator('[class*=Item-page]').first())
-      .toHaveClass(/Mui-selected/);
-
-    await expect(component.locator('[class*=Item-page]').nth(1))
-      .not
-      .toHaveClass(/Mui-selected/);
-
-    await component.locator('[class*=Item-previousNext]').last()
-      .click();
-
-    await expect(component.locator('[class*=Item-page]').first())
-      .not
-      .toHaveClass(/Mui-selected/);
-
-    await expect(component.locator('[class*=Item-page]').nth(1))
-      .toHaveClass(/Mui-selected/);
-
-    await expect(component.locator('[class*=Item-previousNext]').first())
-      .not
-      .toBeDisabled();
-
-    await expect(component.locator('[class*=Item-previousNext]').last())
-      .toBeDisabled();
+    await expect(previous).toBeDisabled();
+    await expect(next).toBeEnabled();
+    await next.click();
+    await expect(component.getByRole('button', { name: 'page 2' })).toHaveAttribute('aria-current', 'page');
+    await expect(previous).toBeEnabled();
+    await expect(next).toBeDisabled();
+    await previous.click();
+    await expect(component.getByRole('button', { name: 'page 1' })).toHaveAttribute('aria-current', 'page');
   });
 });

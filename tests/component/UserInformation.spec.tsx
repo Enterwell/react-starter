@@ -1,57 +1,37 @@
 import { test, expect } from '@playwright/test';
 
-/**
- * User information component tests.
- */
 test.describe('User information', () => {
-  /**
-   * Testing that the component correctly renders without passing any props.
-   */
-  test('Shows user information component with default props', async ({ mount }) => {
+  test('shows the name field and default greeting', async ({ mount }) => {
     const component = await mount('UserInformation');
 
-    await expect(component.getByTestId('user-name')).toBeVisible();
+    await expect(component.getByRole('textbox', { name: 'Name' })).toBeVisible();
+    await expect(component).toContainText('Hi John Doe!');
   });
 
-  /**
-   * Testing that the component initially shows user's username as 'John Doe'.
-   */
-  test('Initially shows default "John Doe" username greeting', async ({ mount }) => {
+  test('restores a saved name', async ({ mount, page }) => {
+    await page.addInitScript(() => localStorage.setItem('user', JSON.stringify({ name: 'Matej' })));
     const component = await mount('UserInformation');
 
-    await expect(component.locator('[class*="nameWrapper"]'))
-      .toContainText('Hi John Doe!');
+    await expect(component).toContainText('Hi Matej!');
   });
 
-  /**
-   * Testing that the user's username updates after entering it in the component's input.
-   */
-  test('Updates greeting name when the name is entered in the input', async ({ mount }) => {
+  test('falls back to the default greeting for invalid user data', async ({ mount, page }) => {
+    await page.addInitScript(() => localStorage.setItem('user', JSON.stringify({ name: 123 })));
     const component = await mount('UserInformation');
 
-    await component.getByLabel('Name').fill('Custom Name');
-    await component.getByLabel('Name').press('Enter');
-
-    await expect(component.getByLabel('Name'))
-      .toHaveValue('');
-
-    await expect(component.locator('[class*="nameWrapper"]'))
-      .toContainText('Hi Custom Name!');
+    await expect(component).toContainText('Hi John Doe!');
   });
 
-  /**
-   * Testing that the user's username is saved to the browser's local storage.
-   */
-  test('Stores the updated greeting name in localStorage', async ({ mount, page }) => {
+  test('updates the greeting and saves the name when Enter is pressed', async ({ mount, page }) => {
     const component = await mount('UserInformation');
+    const input = component.getByRole('textbox', { name: 'Name' });
 
-    await component.getByLabel('Name').fill('Custom Name');
-    await component.getByLabel('Name').press('Enter');
+    await input.fill('Custom Name');
+    await input.press('Enter');
 
-    await expect(component.getByLabel('Name'))
-      .toHaveValue('');
-
-    await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('user'))))
+    await expect(input).toHaveValue('');
+    await expect(component).toContainText('Hi Custom Name!');
+    await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('user') ?? 'null')))
       .toMatchObject({ name: 'Custom Name' });
   });
 });

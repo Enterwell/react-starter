@@ -1,11 +1,10 @@
-// General imports
 import { test, expect } from '@playwright/test';
 
-import { screenshot, mockPokemonApi } from '@/playwright/helpers/PlaywrightHelpers';
+import { mockPokemonApi } from '@/playwright/helpers/PlaywrightHelpers';
 
-/**
- * Before each.
- */
+// Include the pagination controls below the ten-item list in the screenshots.
+test.use({ viewport: { width: 1280, height: 900 } });
+
 test.beforeEach(async ({ page }) => {
   await mockPokemonApi(page);
   await page.goto('/pokemons');
@@ -13,9 +12,6 @@ test.beforeEach(async ({ page }) => {
   await expect(page.getByTestId('pokemon-item')).toHaveCount(10);
 });
 
-/**
- * Pokemons page tests.
- */
 test.describe('Pokemons page', () => {
   test('keeps error notifications full size and closes gaps after dismissal', async ({ page }) => {
     await page.route('**/pokemon?offset=10&limit=10', (route) => route.fulfill({ status: 500 }));
@@ -52,46 +48,28 @@ test.describe('Pokemons page', () => {
     await expect(notifications).toHaveCount(1);
   });
 
-  /**
-   * Testing that the page has list of 10 pokemons and that the first one is correct.
-   */
-  test('shows the Pokemons data', async ({ page, browserName }) => {
-    await expect(page.getByTestId('pokemon-item'))
-      .toHaveCount(10);
+  test('shows the first page of Pokémon', async ({ page }) => {
+    await expect(page.getByRole('link', { name: /bulbasaur/ })).toBeVisible();
 
-    await expect(page.getByTestId('pokemon-item').first())
-      .toContainText('bulbasaur');
-
-    await screenshot(page, browserName, __filename, 'pokemonList');
+    await expect(page).toHaveScreenshot(['PokemonsPage', 'pokemonList.png']);
   });
 
-  /**
-   * Testing that the page contains working pagination with which we can change pages.
-   */
-  test('has working pagination', async ({ page, browserName }) => {
-    await page.locator('[class*="MuiPaginationItem-previousNext"]')
-      .last()
-      .click();
+  test('has working pagination', async ({ page }) => {
+    await page.getByRole('button', { name: 'Go to next page' }).click();
 
-    await expect(page.getByTestId('pokemon-item'))
-      .toHaveCount(9);
+    await expect(page.getByTestId('pokemon-item')).toHaveCount(9);
 
     await expect(page).toHaveURL('/pokemons?page=2');
-    await screenshot(page, browserName, __filename, 'pokemon-list-second-page');
+    await expect(page).toHaveScreenshot(['PokemonsPage', 'pokemon-list-second-page.png']);
 
-    await expect(page.getByTestId('pokemon-item').nth(1))
-      .toContainText('butterfree');
+    await expect(page.getByTestId('pokemon-item').nth(1)).toContainText('butterfree');
 
-    await page.locator('[class*="MuiPaginationItem-previousNext"]')
-      .first()
-      .click();
+    await page.getByRole('button', { name: 'Go to previous page' }).click();
 
-    await expect(page.getByTestId('pokemon-item'))
-      .toHaveCount(10);
+    await expect(page.getByTestId('pokemon-item')).toHaveCount(10);
 
     await expect(page).toHaveURL('/pokemons');
-    await expect(page.getByTestId('pokemon-item').nth(1))
-      .toContainText('ivysaur');
+    await expect(page.getByTestId('pokemon-item').nth(1)).toContainText('ivysaur');
   });
 
   test('restores pages from history and reloads a shared URL', async ({ page }) => {
@@ -123,7 +101,7 @@ test.describe('Pokemons page', () => {
     page.on('request', request => {
       if (request.url().includes('pokemon?offset=')) requests.push(request.url());
     });
-    await page.getByTestId('pokemon-link').click();
+    await page.getByRole('link', { name: 'Go back' }).click();
     await expect(page).toHaveURL('/pokemons?page=2');
     await expect(firstItem).toHaveText('metapod');
     expect(requests).toEqual([]);
@@ -142,14 +120,8 @@ test.describe('Pokemons page', () => {
     await expect(page.getByTestId('pokemon-item').first()).toHaveText('bulbasaur');
   });
 
-  /**
-   * Testing that clicking on first pokemon from the page's list opens the
-   * correct pokemon details page.
-   */
   test('correctly opens Pokemon\'s details', async ({ page }) => {
-    await page.getByTestId('pokemon-item')
-      .first()
-      .click();
+    await page.getByRole('link', { name: /bulbasaur/ }).click();
 
     await expect(page).toHaveURL('/pokemons/1');
     await expect(page).toHaveTitle('Pokemon details - development');

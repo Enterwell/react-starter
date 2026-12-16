@@ -1,12 +1,21 @@
 /** @jest-environment node */
 
-import { getPokemon, getPokemons } from '@/services/PokemonService';
+import { getPokemon, getPokemonId, getPokemons } from '@/services/PokemonService';
 
 jest.mock('@/config/constants', () => ({ API_ENDPOINT: '/mock-api/' }));
 
 describe('Pokemon service', () => {
   afterEach(() => {
     jest.restoreAllMocks();
+  });
+
+  it('extracts IDs from absolute and relative resource URLs', () => {
+    expect(getPokemonId('https://pokeapi.co/api/v2/pokemon/10001/')).toBe('10001');
+    expect(getPokemonId('/mock-api/pokemon/12?view=short')).toBe('12');
+  });
+
+  it.each(['', '/', '/pokemon/', '/pokemon/invalid/'])('rejects a missing or invalid ID in "%s"', (url) => {
+    expect(() => getPokemonId(url)).toThrow('Expected a numeric Pokémon ID');
   });
 
   it('passes an offset of zero and the query signal to fetch', async () => {

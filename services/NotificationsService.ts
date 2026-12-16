@@ -14,13 +14,7 @@ const notifications = {
   alert: toast.message
 };
 
-/**
- * Shows a notification and returns a handle for dismissing it.
- *
- * @param message Notification message
- * @param type Notification type
- * @param timeout Time in milliseconds before dismissal, or zero to keep the notification open
- */
+/** A timeout of zero keeps the toast visible until dismissed. */
 export function showNotification(message: string, type: keyof typeof notifications, timeout: number = 0) {
   const id = notifications[type](message, {
     duration: timeout > 0 ? timeout : Infinity,
@@ -35,56 +29,22 @@ export function showNotification(message: string, type: keyof typeof notificatio
   };
 }
 
-/**
- * Shows the success notification.
- *
- * @static
- * @param message Success message
- * @returns notification
- */
 export function showSuccessNotification(message: string) {
   return showNotification(message, SUCCESS_TYPE, 3000);
 }
 
-/**
- * Shows the error notification.
- *
- * @static
- * @param message Error message
- * @returns notification
- */
 export function showErrorNotification(message: string) {
   return showNotification(message, ERROR_TYPE);
 }
 
-/**
- * Shows the warning notification.
- *
- * @static
- * @param message Warning message
- * @returns notification
- */
 export function showWarningNotification(message: string) {
   return showNotification(message, WARNING_TYPE);
 }
 
-/**
- * Shows the info notification.
- *
- * @static
- * @param message Info message
- * @returns notification
- */
 export function showInfoNotification(message: string) {
   return showNotification(message, INFO_TYPE);
 }
 
-/**
- * Shows the default error notification.
- *
- * @static
- * @returns notification
- */
 export function showDefaultErrorNotification() {
   return showErrorNotification('Trenutno nije moguće dohvatiti podatke. Osvježite stranicu da biste pokušali ponovno.');
 }

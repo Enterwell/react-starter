@@ -30,7 +30,12 @@ export async function getPokemon(id: string, signal: AbortSignal) {
 
 // PokéAPI list entries link to the resource instead of including its ID.
 export function getPokemonId(url: string) {
-  return url.split('/').filter(Boolean).at(-1);
+  const [path] = url.split(/[?#]/);
+  const id = path.split('/').filter(Boolean).at(-1);
+  if (!id || !/^\d+$/.test(id)) {
+    throw new Error('Expected a numeric Pokémon ID in the resource URL');
+  }
+  return id;
 }
 
 export function getPokemonImage(id: string | number) {

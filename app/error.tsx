@@ -13,11 +13,11 @@ export default function ErrorPage({ error }: { error: unknown }) {
 
   return (
     <div className={styles.container}>
-      <h1 className={styles.title} data-testid="heading">
+      <h1 className={styles.title}>
         500
       </h1>
       <h2 className={styles.subtitle}>
-        Ooops, something went wrong
+        Oops, something went wrong
       </h2>
     </div>
   );

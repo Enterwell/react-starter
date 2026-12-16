@@ -10,17 +10,18 @@ export default defineConfig([
   {
     plugins: { '@stylistic': stylistic },
     rules: {
-      'no-trailing-spaces': 'error',
-      'max-len': ['error', { code: 150, comments: 100 }],
+      '@stylistic/eol-last': ['error', 'always'],
+      '@stylistic/no-trailing-spaces': 'error',
+      '@stylistic/max-len': ['error', { code: 150, comments: 100 }],
       'react/jsx-max-props-per-line': ['error', { maximum: { single: 2, multi: 1 } }],
       'react/jsx-props-no-multi-spaces': 'error',
       'react/jsx-wrap-multilines': 'error',
       'react/no-unescaped-entities': 'error',
-      semi: ['error', 'always'],
-      indent: ['error', 2],
-      quotes: ['error', 'single'],
-      'jsx-quotes': ['error', 'prefer-double'],
-      'comma-dangle': ['error', 'never'],
+      '@stylistic/semi': ['error', 'always'],
+      '@stylistic/indent': ['error', 2],
+      '@stylistic/quotes': ['error', 'single'],
+      '@stylistic/jsx-quotes': ['error', 'prefer-double'],
+      '@stylistic/comma-dangle': ['error', 'never'],
       'import/no-unresolved': 'error',
       'import/namespace': 'error',
       'import/default': 'error',
@@ -37,7 +38,7 @@ export default defineConfig([
       'react/function-component-definition': ['error', { namedComponents: 'function-declaration' }],
       'no-var': 'error',
       'prefer-const': 'error',
-      'no-extra-semi': 'error',
+      '@stylistic/no-extra-semi': 'error',
       'no-unused-vars': 'error',
       '@stylistic/jsx-curly-spacing': ['error', { when: 'never', children: true }],
       'jsx-a11y/click-events-have-key-events': 'error',
@@ -49,7 +50,8 @@ export default defineConfig([
     files: ['**/*.{ts,tsx}'],
     rules: {
       'no-unused-vars': 'off',
-      '@typescript-eslint/no-unused-vars': 'error'
+      '@typescript-eslint/no-unused-vars': 'error',
+      '@typescript-eslint/consistent-type-imports': 'error'
     }
   }
 ]);

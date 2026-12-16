@@ -1,11 +1,13 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:base"
+    "config:recommended"
   ],
-  "dependencyDashboard": true,
+  "dependencyDashboard": {
+    "enabled": true
+  },
   "assigneesFromCodeOwners": true,
-  "baseBranches": [
+  "baseBranchPatterns": [
     "main"
   ],
   "prHourlyLimit": 6
