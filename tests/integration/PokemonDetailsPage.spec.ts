@@ -62,5 +62,9 @@ test.describe('Pokemon details page', () => {
       .toContainText('Matej');
 
     await screenshot(page, browserName, __filename, 'pokemon-details-question-name-updated');
+
+    await page.reload();
+    await expect(page.getByTestId('user-name')).toHaveText('Matej');
+    await expect(page.getByTestId('pokemon-user-name')).toHaveText('Matej');
   });
 });

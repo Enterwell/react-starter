@@ -1,11 +1,4 @@
-export type Pokemon = {
-  id: number;
-  name: string;
-  height: number;
-  weight: number;
-  base_experience: number;
-  abilities: { ability: { name: string } }[];
-};
+import type { Pokemon } from '@/services/PokemonService';
 
 // Initial API responses. Each browser tab gets its own copy of this collection.
 export const pokemons: Pokemon[] = [

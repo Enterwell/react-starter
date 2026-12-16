@@ -1,7 +1,9 @@
 import { delay } from 'msw/utils/delay';
 import { http, HttpResponse, type HttpResponseResolver } from 'msw/http';
 
-import { type Pokemon, pokemons } from './pokemons';
+import type { Pokemon } from '@/services/PokemonService';
+
+import { pokemons } from './pokemons';
 
 type MockOptions = {
   initialData?: Pokemon[];
