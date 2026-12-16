@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import NotFoundView from './NotFoundView';
+import ErrorPage from './error';
 
 const meta = {
-  title: 'Pages/NotFound',
-  component: NotFoundView
-} satisfies Meta<typeof NotFoundView>;
+  title: 'Pages/InternalServerError',
+  component: ErrorPage
+} satisfies Meta<typeof ErrorPage>;
 
 export default meta;
 

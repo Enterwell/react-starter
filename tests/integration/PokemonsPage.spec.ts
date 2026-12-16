@@ -101,5 +101,6 @@ test.describe('Pokemons page', () => {
       .click();
 
     await expect(page).toHaveURL('/pokemons/1');
+    await expect(page).toHaveTitle('Pokemon details - development');
   });
 });

@@ -53,7 +53,7 @@ async function removeStoryScreenshots() {
 async function removeStorybook() {
   fs.removeSync('.storybook');
   deleteFiles('../components', /\.stories\..*$/);
-  deleteFiles('../views', /\.stories\..*$/);
+  deleteFiles('../app', /\.stories\..*$/);
   await removePackages([
     '@storybook/addon-docs',
     '@storybook/addon-links',
