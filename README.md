@@ -232,7 +232,7 @@ The Pokémon pages use React hooks on the client. Their layouts provide metadata
 
 ### Logic
 
-[PokemonService](services/PokemonService.ts) requests typed PokéAPI responses through the shared [Axios client](services/HttpService.ts). The pages read the response fields directly. Include each input that changes the response in the query key, and pass the query's `signal` to the HTTP request so TanStack Query can cancel unused requests.
+[PokemonService](services/PokemonService.ts) uses [fetchApi](services/HttpService.ts) to request data from PokéAPI. This helper calls the built-in `fetch` with the configured API base URL and throws on non-2xx responses. Include each input that changes the response in the query key, and pass the query's `signal` to the HTTP request so TanStack Query can cancel unused requests.
 
 The query client treats data as fresh for one minute. Failed requests trigger a notification through the query cache. When a page has no data to show, it offers a Retry button.
 
@@ -402,7 +402,6 @@ The following are packages that have been added to the project by default and wi
 * [`nuqs`](https://nuqs.dev/) - manages typed URL search parameters
 * [`playwright`](https://playwright.dev/) - library that allows you to write tests for the application
 * [`@mui/material`](https://mui.com/) / [`@mui/icons-material`](https://mui.com/components/material-icons/) - a collection of React components and icons that allows us not to reinvent the wheel by writing our own buttons, inputs and other components
-* [`axios`](https://github.com/axios/axios) - HTTP client that allows easy communication between the application and the server or an API
 * [`sonner`](https://sonner.emilkowal.ski/) - displays notifications through [NotificationsService](./services/NotificationsService.ts)
 * [`clsx`](https://github.com/lukeed/clsx) - package that simplifies conditional class assignment to HTML elements / React components
 

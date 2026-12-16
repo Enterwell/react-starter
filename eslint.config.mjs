@@ -15,6 +15,7 @@ export default defineConfig([
       'react/jsx-max-props-per-line': ['error', { maximum: { single: 2, multi: 1 } }],
       'react/jsx-props-no-multi-spaces': 'error',
       'react/jsx-wrap-multilines': 'error',
+      'react/no-unescaped-entities': 'error',
       semi: ['error', 'always'],
       indent: ['error', 2],
       quotes: ['error', 'single'],
@@ -39,13 +40,9 @@ export default defineConfig([
       'no-extra-semi': 'error',
       'no-unused-vars': 'error',
       '@stylistic/jsx-curly-spacing': ['error', { when: 'never', children: true }],
-      'jsx-a11y/click-events-have-key-events': 'off',
-      'jsx-a11y/no-static-element-interactions': 'off',
-      'jsx-a11y/anchor-is-valid': ['error', {
-        components: ['next/link'],
-        specialLink: ['hrefLeft', 'hrefRight'],
-        aspects: ['invalidHref', 'preferButton']
-      }]
+      'jsx-a11y/click-events-have-key-events': 'error',
+      'jsx-a11y/no-static-element-interactions': 'error',
+      'jsx-a11y/anchor-is-valid': 'error'
     }
   },
   {
