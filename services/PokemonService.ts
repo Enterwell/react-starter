@@ -1,4 +1,4 @@
-import { http } from './HttpService';
+import { fetchApi } from './HttpService';
 
 type PokemonList = {
   count: number;
@@ -14,14 +14,18 @@ export type Pokemon = {
   abilities: { ability: { name: string } }[];
 };
 
-export async function getPokemons(params: { offset?: number; limit: number }, signal?: AbortSignal) {
-  const { data } = await http.get<PokemonList>('pokemon', { params, signal });
-  return data;
+export async function getPokemons({ offset, limit }: { offset?: number; limit: number }, signal?: AbortSignal) {
+  const params = new URLSearchParams();
+  if (offset !== undefined) params.set('offset', String(offset));
+  params.set('limit', String(limit));
+
+  const response = await fetchApi(`pokemon?${params}`, { signal });
+  return response.json() as Promise<PokemonList>;
 }
 
 export async function getPokemon(id: string, signal: AbortSignal) {
-  const { data } = await http.get<Pokemon>(`pokemon/${encodeURIComponent(id)}`, { signal });
-  return data;
+  const response = await fetchApi(`pokemon/${encodeURIComponent(id)}`, { signal });
+  return response.json() as Promise<Pokemon>;
 }
 
 // PokéAPI list entries link to the resource instead of including its ID.
