@@ -5,7 +5,7 @@ import { getPokemons } from '@/repositories/PokemonsRepository';
 import PokemonSimplified from '@/models/PokemonSimplified';
 
 /**
- * Class represents the view model of the PokemonsView.
+ * View model for PokemonsPage.
  *
  * @class PokemonsViewModel
  */

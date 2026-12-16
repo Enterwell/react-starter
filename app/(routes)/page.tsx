@@ -1,10 +1,20 @@
-import IndexView from '@/views/IndexView/IndexView';
+import Link from 'next/link';
 
-/**
- * Function representing the HomePage component.
- *
- * @returns HomePage component
- */
+import styles from './page.module.scss';
+
 export default function HomePage() {
-  return <IndexView />;
+  return (
+    <div className={styles.container}>
+      <span>
+        Not much to see here. If you are intereseted in Pokemons, visit
+      </span>
+      <Link
+        href="/pokemons"
+        className={styles.link}
+        data-testid="pokemons-link"
+      >
+        Pokemons page
+      </Link>
+    </div>
+  );
 }

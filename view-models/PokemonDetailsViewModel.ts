@@ -6,7 +6,7 @@ import PokemonDetails from '@/models/PokemonDetails';
 import UserAppModel from '@/app-models/UserAppModel';
 
 /**
- * Class represents the view model of the PokemonDetailsView.
+ * View model for PokemonDetailsPage.
  *
  * @class PokemonDetailsViewModel
  */

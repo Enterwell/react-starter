@@ -2,19 +2,17 @@ import { Toaster } from 'sonner';
 import { Metadata } from 'next';
 
 import { roboto } from '@/config/fonts';
+import { PAGE_TITLE_SUFFIX } from '@/config/constants';
 import ThemeRegistry from '@/components/providers/ThemeRegistry/ThemeRegistry';
 import '@/styles/global.scss';
-
-// Checks whether the app is running in a production or development mode
-const isProduction = process.env.NODE_ENV === 'production';
 
 /**
  * Page metadata.
  */
 export const metadata: Metadata = {
   title: {
-    default: `React starter ${isProduction ? '' : '- development'}`,
-    template: `%s ${isProduction ? '' : '- development'}`
+    default: `React starter${PAGE_TITLE_SUFFIX}`,
+    template: `%s${PAGE_TITLE_SUFFIX}`
   },
   description: 'Enterwell\'s template for web apps based on the React and Next.js.',
   icons: {

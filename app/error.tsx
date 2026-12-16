@@ -1,12 +1,16 @@
 'use client';
 
-import InternalServerError from '@/views/InternalServerErrorView/InternalServerErrorView';
+import styles from './error.module.scss';
 
-/**
- * Function representing the ErrorPage component.
- *
- * @returns ErrorPage component
- */
 export default function ErrorPage() {
-  return <InternalServerError />;
+  return (
+    <div className={styles.container}>
+      <h1 className={styles.title} data-testid="heading">
+        500
+      </h1>
+      <h2 className={styles.subtitle}>
+        Ooops, something went wrong
+      </h2>
+    </div>
+  );
 }

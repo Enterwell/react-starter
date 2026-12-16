@@ -1,30 +1,103 @@
-import { Metadata } from 'next';
+'use client';
 
-import PokemonDetailsView from '@/views/PokemonDetailsView/PokemonDetailsView';
-import { getPokemons } from '@/repositories/PokemonsRepository';
+import { useEffect } from 'react';
+import { useParams } from 'next/navigation';
+import Link from 'next/link';
+import Image from 'next/image';
+import { observer } from 'mobx-react-lite';
 
-// Static hosts need a file for every ID, including noncontiguous alternate forms.
-export async function generateStaticParams() {
-  if (process.env.STATIC_EXPORT !== 'true') {
-    return [];
-  }
+import PokemonDetailsViewModel from '@/view-models/PokemonDetailsViewModel';
+import { withViewModel } from '@/helpers/ComponentsHelper';
+import LoadingContainer from '@/components/LoadingContainer/LoadingContainer';
 
-  const { results } = await getPokemons({ limit: 100000 });
-  return results.map(({ id }) => ({ pokemonId: String(id) }));
+import styles from './page.module.scss';
+
+type PokemonDetailsPageProps = {
+  viewModel: PokemonDetailsViewModel;
 }
 
-/**
- * Pokemon details page metadata.
- */
-export const metadata: Metadata = {
-  title: 'Pokemon details'
-};
+function PokemonDetailsPage({ viewModel }: PokemonDetailsPageProps) {
+  const {
+    userAppModel,
+    isLoading,
+    pokemon,
+    loadPokemon,
+    onUnmount
+  } = viewModel;
+  const {
+    user
+  } = userAppModel;
 
-/**
- * Function representing the PokemonDetailsPage component.
- *
- * @returns PokemonDetailsPage component
- */
-export default function PokemonDetailsPage() {
-  return <PokemonDetailsView />;
+  const params = useParams();
+
+  useEffect(() => {
+    if (params.pokemonId) {
+      loadPokemon(Number(params.pokemonId));
+    }
+
+    return onUnmount;
+  }, [loadPokemon, onUnmount, params]);
+
+  return (
+    <LoadingContainer isLoading={isLoading}>
+      {pokemon && (
+        <div className={styles.container}>
+          <div className={styles.imageWrapper}>
+            <Image
+              src={pokemon.image}
+              alt={pokemon.name}
+              loading="eager"
+              width={250}
+              height={250}
+            />
+          </div>
+          <span className={styles.name} data-testid="pokemon-name">
+            {pokemon.name}
+          </span>
+          <div className={styles.data}>
+            <div>
+              <span className={styles.label}>
+                Weight:
+              </span>
+              <span>
+                {pokemon.weight}
+              </span>
+            </div>
+            <div>
+              <span className={styles.label}>
+                Height:
+              </span>
+              <span>
+                {pokemon.height}
+              </span>
+            </div>
+            <div>
+              <span className={styles.label}>
+                Base experience:
+              </span>
+              <span>
+                {pokemon.baseExperience}
+              </span>
+            </div>
+          </div>
+          <div className={styles.feedback}>
+            {`What do you think about ${pokemon.name} `}
+            <span className={styles.user} data-testid="pokemon-user-name">
+              {`${user ? user.name : 'John Doe'}`}
+            </span>
+            ?
+          </div>
+          <Link
+            href="/pokemons"
+            className={styles.link}
+            data-testid="pokemon-link"
+          >
+            Go back
+          </Link>
+        </div>
+      )}
+    </LoadingContainer>
+  );
 }
+
+export default withViewModel(observer(PokemonDetailsPage), PokemonDetailsViewModel);

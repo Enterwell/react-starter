@@ -199,7 +199,7 @@ The React starter's root contains all the configuration files of the tools used 
 * `app` - a folder which Next.js uses for its [file-system based app router](https://nextjs.org/docs/app/building-your-application/routing#roles-of-folders-and-files)
 * `app-models` - a place where all the app-models that exist within the application are stored
 * `component-models` - a place where all the component-models that exist within the application are stored
-* `components` - a place where all components that are not related to only one `view` are stored (so-called *shared components*)
+* `components` - shared UI components used across pages
 * `config` - a place where the various configuration files, used by the application itself, are stored (e.g. internationalization configuration, MUI themes, Next.js fonts or something else)
 * `playwright` - a place where Playwright related files are stored
 * `helpers` - a place where all the helpers that exist within the application are stored
@@ -213,7 +213,6 @@ The React starter's root contains all the configuration files of the tools used 
 * `styles` - a place where all the global styles that exist within the application are stored
 * `tests` - a place where all of the tests that exist within the application are stored
 * `view-models` - a place where all the view-models that exist within the application are stored
-* `views` - a place where all the views and only related components are stored
 
 More details on what each of these entities is can be read in the section on the architecture of the React starter application. Additional note: it is possible to find, in some folders, a file named `TODO_delete_this_later.txt` which sole purpose is to make the folder not empty so that Git can track it.
 
@@ -224,7 +223,7 @@ Let's start now *in medias res* - the image just below this paragraph shows the 
 ```mermaid
 flowchart LR
     Component --> AppModel
-    View --> ViewModel
+    Page --> ViewModel
     ViewModel --> Repository
     Repository <--> Mapper
     Mapper --> Model
@@ -252,25 +251,11 @@ flowchart LR
 
 ### Components
 
-At the heart of any React application are its components. Components are the building blocks of an application and define the user interface that the user will ultimately see. In Enterwell's React architecture, components can correspond to one of the following 3 groups: `app`, `views`, and `components`.
+The [Next.js App Router](https://nextjs.org/docs/app/building-your-application/routing) maps folders under `app` to routes. Each `page.tsx` contains the UI for its route. For example, `app/(routes)/page.tsx` renders the home page and `app/(routes)/pokemons/(routes)/page.tsx` renders the Pokémon list. Route groups such as `(routes)` do not appear in the URL.
 
-#### `App`
+Keep styles and components used by a single page in its route folder. Put reusable components such as `Pagination` in `components`. Use `layout.tsx` for UI shared by a group of routes, such as the user information form above both Pokémon pages.
 
-React applications developed at Enterwell in previous years used `react-router` and similar packages for routing. By switching to Next.js, the need for using these packages has disappeared and the routes of applications are defined by a hierarchy of files and folders within [`app`](https://nextjs.org/docs/app/building-your-application/routing) folder (e.g. `app/(routes)/page.jsx` file matches the route `/`, `app/(routes)/pokemons/(routes)/page.jsx` file matches the route `/pokemons` etc.).
-
-Since this way of routing is typical of Next.js, and due to the desire to make applications a little less coupled with it, `app` components serve only as an encapsulation around the `views` components.
-
-It is important to note that within the `app` folder there are also files that do not correspond directly to the application routes. This refers to [`layout.jsx`](https://nextjs.org/docs/app/building-your-application/routing/pages-and-layouts#layouts), [`error.jsx`](https://nextjs.org/docs/app/building-your-application/routing/error-handling) and [`not-found.jsx`](https://nextjs.org/docs/app/api-reference/file-conventions/not-found) files that have a special role defined by Next.js app router.
-
-These are only a few of many [special file conventions](https://nextjs.org/docs/app/building-your-application/routing#file-conventions) that create the UI in a Next.js app router application.
-
-#### `Views`
-
-`views` components represent everything that the user sees on an application route, and they can then use one or more "ordinary" components within themselves. If the `view` component becomes too complex, it is recommended to break it down into more "ordinary" components. If the "ordinary" components obtained in such a way are used only in that `view` and nowhere else, they need to be placed in a separate folder within the folder of that `view`. Components used in multiple places in the application need to be placed in a separate folder within the `components` folder.
-
-#### `Components`
-
-`components` components represent all those components that are used in several places in the application. A component should be placed in this folder if it is used in at least two places in the application or if it is general enough to be used in multiple places. Once the development of the application has started, all components will be used in only one place, but some of them can be assumed in advance that they can be used in more places. Examples of such components are various `Input` components.
+The Pokémon pages are Client Components because they use MobX and React hooks. Their layouts export the corresponding page metadata on the server. The `[pokemonId]` layout also exports `generateStaticParams` so static builds can generate a file for each Pokémon.
 
 ### Data
 
@@ -282,19 +267,17 @@ In general, both data storage methods are combined within Enterwell React applic
 
 App-models persist data that is common to the entire application and that should be preserved throughout the use of the application, regardless of the route on which the user is located.
 
-App-models can be accessed directly or through a view-model that needs to keep a reference to it. You should almost always use the latter way of accessing app-models. The former method should only be used for some top components that do not belong directly to any `view` (e.g. layout component which is the same for most `views` and is defined within the common `_app.jsx` component which does not have its own view-model).
+Pages generally access app-models through their view-models. Shared components such as `UserInformation` can access an app-model directly.
 
 In addition to data, app-models also contain logic for retrieving and modifying them.
 
 #### View-model
 
-In view-models, the data that is characteristic to a `view` persists. Depending on the needs, view-models can be destroyed along with the `view` or can exist throughout the life of the application. When the application contains a `view` with a list of some data (e.g. a list of all Pokemon), then it is appropriate to use view-models that are created only once and that exist throughout the life of the application. For `views` that show the details of the list elements (e.g. details of a Pokemon), it is appropriate to use view-models that last as long as the `view` to which they belong. In the latter case, short-term view-models are suitable because the same `view` is used to display several different routes (e.g. `/pokemons/1`, `/pokemons/45` etc.) and with this, the case of incorrect data displaying during the initial component rendering is avoided.
-
-The above cases are just examples and the lifespan of a view-model depends solely on the needs of an application. Also, just like app-models, view-models contain logic in addition to data to retrieve and modify it.
+A view-model stores page data and the logic for retrieving and updating it. Choose how long to keep that data based on how users navigate the application. For example, `PokemonsViewModel` keeps the selected list page when a user opens a Pokémon and returns. `PokemonDetailsViewModel` clears the previous Pokémon on unmount so the next details page starts in a loading state.
 
 #### Component-model
 
-Data that is inherent to a `component` persists in component-models. Component-models should not be made for all components, but only for those with more complex logic (e.g. when the same modal is used to create something on multiple `views` in the application, it is more appropriate to separate logic into a component-model than to repeat it in each view model and then forward it to the component).
+Data that is inherent to a `component` persists in component-models. Component-models should not be made for all components, but only for those with more complex logic (e.g. when the same modal is used to create something on multiple pages in the application, it is more appropriate to separate logic into a component-model than to repeat it in each view model and then forward it to the component).
 
 ### Logic
 
@@ -332,17 +315,17 @@ Hooks are similar in purpose to helpers, but they are primarily focused for bein
 
 ```mermaid
 flowchart TB
-    App --> IndexView
-    App --> PokemonsView
-    App --> PokemonDetailsView
-    App --> UserInformations
-    
-    UserInformations --> UserAppModel
-    
-    PokemonsView --> PokemonsViewModel
+    App --> HomePage
+    App --> PokemonsLayout
+    PokemonsLayout --> PokemonsPage
+    PokemonsLayout --> PokemonDetailsPage
+    PokemonsLayout --> UserInformation
+    UserInformation --> UserAppModel
+
+    PokemonsPage --> PokemonsViewModel
     PokemonsViewModel --> PokemonsRepository
 
-    PokemonDetailsView --> PokemonDetailsViewModel
+    PokemonDetailsPage --> PokemonDetailsViewModel
     PokemonDetailsViewModel --> PokemonsRepository
     PokemonDetailsViewModel --> UserAppModel
     
@@ -376,17 +359,15 @@ flowchart TB
 
 For all this not to be just a dead letter on the screen, a smaller application that implements the previously described architecture was created as part of the React starter. The application uses [PokéAPI](https://pokeapi.co/) and, as you can already guess, it is used to view Pokemon.
 
-The application consists of 3 "smart" and 2 "stupid" pages. Stupid pages are those to which the user will not otherwise voluntarily come to watch the content, but will be redirected there in certain situations. Those 2 "stupid" pages are `app/error.jsx` and `app/not-found.jsx`. `app/error.jsx` is displayed to the user when an application error occurs, and `app/not-found.jsx` when the user enters a route that is not defined. The "smart" pages are `app/(routes)/page.jsx` (corresponding to route `/`), `app/(routes)/pokemons/(routes)/page.jsx` (corresponding to route `/pokemons`) and `app/(routes)/pokemons/(routes)/[pokemonId]/page.jsx` (corresponding to route `/pokemons/{pokemon-id}`). The `/` route page in this application only displays the message that nothing can be seen there and directs the user to the Pokemon page. `/pokemons` route displays a list of Pokemon with pagination. Clicking on an individual Pokemon from the list opens the `/pokemons/{pokemon-id}` route page showing its details. The `/pokemons` and `pokemons/{pokemon-id}` routes in the upper right corner display a component where the user can enter their name.
+The home page (`/`) links to the paginated list at `/pokemons`. Selecting a Pokémon opens its details at `/pokemons/[pokemonId]`. The shared layout lets users enter their name on either page. The details page reads that name from `UserAppModel` through `PokemonDetailsViewModel`.
 
-Since the `/` route does not store any data, no logic is tied to it, so it will not be mentioned below.
+Both Pokémon pages use `withViewModel` to inject their view-model and MobX's `observer` to render updates. The view-models call `PokemonsRepository`, which uses `PokemonsMapper` to convert API responses into `PokemonSimplified` or `PokemonDetails` models.
 
-The `/pokemons` route displays a list of Pokemon retrieved from PokéAPI. The component corresponding to that page keeps a copy of the `PokemonsViewModel` inside of itself. Although this view model is retrieved each time the user arrives on that route, there is only one instance of that view model while using the application (unless the page refreshes or the page is closed and reopened). Using the `PokemonsViewModel` methods, the component calls to retrieve the data and then displays it. The `PokemonsViewModel` uses the `PokemonsRepository` which communicates with an API, to retrieve Pokemon. After retrieving the data from an API, `PokemonsRepository` forwards the data to the `PokemonsMapper` which maps it to a collection of `PokemonSimplified` models and returns it to the repository. The repository then gives the mapped data to the `PokemonsViewModel`.
-
-The `/pokemons/{pokemon-id}` route shows Pokemon details retrieved from PokéAPI. The component corresponding to that page keeps a copy of the `PokemonDetailsViewModel`. Unlike `PokemonsViewModel`, there is not just one instance of `PokemonDetailsViewModel`, but a new one is created each time (each time a user comes to that page). Retrieving Pokemon details works the same as retrieving a list of them - the same repository and mapper are used, and only the data is mapped to another model. Another difference of this page in relation to `pokemons/index.jsx` is that this page needs information about the name of the current user which is stored at the application level in `UserAppModel`. `UserAppModel` instance is therefore accessible to the page through its view-model. `UserAppModel` retrieves user data using `UserAppRepository` which communicates with `local storage`.
+The App Router renders `app/not-found.tsx` for unknown routes and `app/error.tsx` for errors caught by the route's error boundary.
 
 The components used within this demo application are not necessarily compatible with the components that should be used on "real" applications. This primarily refers to the `LoadingContainer` component around which the spears are broken and which according to some should behave differently.
 
-To make it easier to develop components (whether `component` or `views`) and isolate them from the rest of the application and its business logic during their development, we use [Storybook](https://storybook.js.org/docs/react/get-started/introduction). Storybook is an open-source tool that allows us to build UI components and pages in isolation. It does not need to run the entire, possibly complex, dev stack, force test data, and navigate the entire application to develop a single component. We use Storybook for shared components located in the `components` folder and for pages that are harder to trigger eg. error pages. In our case that would be `NotFoundView` and `InternalServerErrorView`.
+We use [Storybook](https://storybook.js.org/docs/react/get-started/introduction) to develop shared components and pages in isolation. For example, the stories in `app/error.stories.tsx` and `app/not-found.stories.tsx` let us preview the error pages without triggering an error in the application.
 
 In order to add new component to `Storybook` it is necessary to define a [story](https://storybook.js.org/docs/react/get-started/whats-a-story) file within the same folder as the component file, which can be identified by the `.stories.tsx` extension. You can read up on how to write a story [here](https://storybook.js.org/docs/react/writing-stories/introduction#how-to-write-stories).
 
@@ -402,7 +383,7 @@ If you don't plan to use Storybook you can remove it using `pnpm feature:remove 
 
 ## Styles
 
-Each component (whether `component` or `view`) should have its own styles. Styles are placed in the same folder as the component file and the style file can be identifier by the `.module.scss` extension. The exception to this rule are global styles that apply to the entire application and are located in the `styles` folder. Colors that are used in the application are defined the same way as global styles. This way, they can be used in several places in the application without having to rewrite them over and over again (this is especially convenient for the main colors of the theme that runs throughout the application). It is important to note that not all colors should be extracted into global styles, especially if they will be used only in one place.
+Keep `.module.scss` files next to their page or component. For example, a page imports its styles from `./page.module.scss`. Put global styles and shared colors in `styles`.
 
 ## Naming
 
@@ -465,7 +446,7 @@ pnpm test:component-open
 
 E2E or end-to-end tests are used to verify that the application is working as a whole. They confirm big features and even entire pages. Most often, they "survive" refactoring because, despite refactoring, application still needs to work as expected. They represent how users use the application and give us the most confidence that the application is working properly.
 
-End-to-end tests are written inside the `tests/integration` folder. There are already tests written for each page of the application from the `views` folder. They can be recognized by the `spec.js` extension.
+End-to-end tests for the App Router pages live in `tests/integration` and use the `.spec.ts` extension.
 
 End-to-end tests can be run directly from the command line using the command
 
