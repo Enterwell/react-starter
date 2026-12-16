@@ -1,0 +1,9 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 134}, "map": {"version":3,"sources":["turbopack:///[project]/app/error.tsx"],"sourcesContent":["'use client';\n\nimport { useEffect } from 'react';\n\nimport { logRenderError } from '@/services/LoggingService';\n\nimport styles from './error.module.scss';\n\nexport default function ErrorPage({ error }: { error: unknown }) {\n  useEffect(() => {\n    logRenderError(error);\n  }, [error]);\n\n  return (\n    <div className={styles.container}>\n      <h1 className={styles.title}>\n        500\n      </h1>\n      <h2 className={styles.subtitle}>\n        Oops, something went wrong\n      </h2>\n    </div>\n  );\n}\n"],"names":["ErrorPage","error","className","container","title","subtitle"],"mappings":"gBAEA,EAAA,EAAA,CAAA,CAAA,OAEA,EAAA,EAAA,CAAA,CAAA,OAEA,EAAA,EAAA,CAAA,CAAA,wBAEe,SAASA,AAAU,OAAEC,CAAK,CAAsB,EAK7D,MAJA,CAAA,EAAA,EAAA,SAAS,EAAC,KACR,CAAA,EAAA,EAAA,CAAc,EAACA,EACjB,EAAG,CAACA,EAAM,EAGR,CAAA,EAAA,EAAA,IAAA,EAAC,MAAA,CAAIC,UAAW,EAAA,OAAM,CAACC,SAAS,WAC9B,CAAA,EAAA,EAAA,GAAA,EAAC,KAAA,CAAGD,UAAW,EAAA,OAAM,CAACE,KAAK,UAAE,QAG7B,CAAA,EAAA,EAAA,GAAA,EAAC,KAAA,CAAGF,UAAW,EAAA,OAAM,CAACG,QAAQ,UAAE,iCAKtC"}},
+    {"offset": {"line": 0, "column": 478}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 485}, "map": {"version":3,"sources":["turbopack:///[project]/app/error.module.scss [app-client] (css module)"],"sourcesContent":["__turbopack_context__.v({\n  \"container\": \"gQFIoq_container\",\n  \"subtitle\": \"gQFIoq_subtitle\",\n  \"title\": \"gQFIoq_title\",\n});\n"],"names":[],"mappings":"IAAA,EAAA,CAAA,CAAA,CACA,UAAA,mBACA,SAAA,kBACA,MAAA,cACA"}},
+    {"offset": {"line": 0, "column": 573}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}
