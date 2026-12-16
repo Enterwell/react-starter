@@ -85,6 +85,9 @@ If any doubts remain after reading this document, feel free to contact us via [G
 * [Packages](#packages)
   * [Default packages](#default-packages)
   * [Additional packages](#additional-packages)
+* [Dependency updates with Renovate](#dependency-updates-with-renovate)
+  * [Configure Renovate using GitHub Actions](#configure-renovate-using-github-actions)
+  * [Configure Renovate using Azure DevOps Pipelines](#configure-renovate-using-azure-devops-pipelines)
 * [Storybook screenshots](#storybook-screenshots)
 * [Launching the application](#launching-the-application)
 * [Predeployment TODOs](#predeployment-todos)
@@ -187,6 +190,7 @@ The React starter's root contains all the configuration files of the tools used 
 * `vite.config.mts` - configures import aliases and SVG components for Storybook and component tests
 * `jest.config.js` - used for configuring [Jest](https://jestjs.io/)
 * `pnpm-lock.yaml` - used by [pnpm](https://pnpm.io/) to know exactly which versions of the packages need to be installed
+* [`renovate.json`](renovate.json) - configures [dependency updates with Renovate](#dependency-updates-with-renovate)
 * `next.config.js` - used for defining non-default [Next.js](https://nextjs.org/) configuration
 * `README.md` - used for project description - how to get it started, some basic things about the packages used or some other tips for people who will work on the project in the future
 * `CHANGELOG.md` - used for keeping [application change logs](https://keepachangelog.com/en/1.0.0/) (adding new features, fixing bugs, etc.)
@@ -537,6 +541,71 @@ If none of the following packages meet your wishes and demands, you need to add 
 * [`sentry`](https://sentry.io/welcome/) - application error tracking package (so-called *error monitoring*)
 * [`i18next`](https://www.i18next.com/) / [`react-i18next`](https://react.i18next.com/) - framework for internalization of applications with minimal overhead
 * [`moment`](https://momentjs.com/) - library that makes it easier to work with dates and times
+
+## Dependency updates with Renovate
+
+We use [Renovate](https://docs.renovatebot.com/) to keep npm packages and GitHub Actions up to date. Renovate opens pull requests against `main` and updates `pnpm-lock.yaml` when package versions change. [`renovate.json`](renovate.json) limits routine updates to six new pull requests per hour and enables the Dependency Dashboard, where you can review pending updates.
+
+If a Renovate app or service already manages your repository, skip both examples. Otherwise, choose one setup below. Both examples schedule a daily check at 03:15 UTC. If you use a different default branch, replace `main` in `renovate.json` and in the Azure schedule if applicable.
+
+### Configure Renovate using GitHub Actions
+
+Create a fine-grained personal access token for a bot account. Limit it to your repository and grant [Renovate's required permissions](https://docs.renovatebot.com/modules/platform/github/#running-using-a-fine-grained-token), including write access to workflows so Renovate can update GitHub Actions. Save the token as a repository secret named `RENOVATE_TOKEN` under **Settings → Secrets and variables → Actions**.
+
+Add `.github/workflows/renovate.yml` to the default branch.
+
+```yaml
+name: Renovate
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 3 * * *'
+
+permissions: {}
+jobs:
+  renovate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: renovatebot/github-action@v48.0.2
+        with:
+          token: ${{ secrets.RENOVATE_TOKEN }}
+          renovate-version: '45.39.0'
+        env:
+          RENOVATE_REPOSITORIES: ${{ github.repository }}
+```
+
+Select **Actions → Renovate → Run workflow** to test the setup. Look for the **Dependency Dashboard** in the repository's issues.
+
+### Configure Renovate using Azure DevOps Pipelines
+
+In Azure Repos, grant the pipeline's Build Service identity the [repository permissions Renovate needs](https://docs.renovatebot.com/modules/platform/azure/#using-a-single-pipeline-to-update-multiple-repositories) (`Read`, `Create branch`, `Contribute` and `Contribute to pull requests`). Give it `View project-level information` in the project and permission to view and edit work items in the project's area path for the Dependency Dashboard.
+
+Save the following as `azure-pipelines-renovate.yml` in the repository root. The pipeline uses the job's access token and checks for updates even when there have been no commits.
+
+```yaml
+trigger: none
+schedules:
+  - cron: '15 3 * * *'
+    branches:
+      include: [main]
+    always: true
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - bash: |
+      docker run --rm -e RENOVATE_TOKEN -e RENOVATE_PLATFORM \
+        -e RENOVATE_ENDPOINT -e RENOVATE_REPOSITORIES \
+        ghcr.io/renovatebot/renovate:45.39.0
+    env:
+      RENOVATE_TOKEN: $(System.AccessToken)
+      RENOVATE_PLATFORM: azure
+      RENOVATE_ENDPOINT: $(System.CollectionUri)
+      RENOVATE_REPOSITORIES: $(System.TeamProject)/$(Build.Repository.Name)
+```
+
+In **Pipelines → New pipeline**, select **Azure Repos Git**, choose your repository and select **Existing Azure Pipelines YAML file**. Choose `azure-pipelines-renovate.yml`, run the pipeline and check **Boards → Work Items** for the **Dependency Dashboard**.
 
 ## Storybook screenshots
 
