@@ -1,5 +1,5 @@
 import { Toaster } from 'sonner';
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 
 import { roboto } from '@/config/fonts';
 import { PAGE_TITLE_SUFFIX } from '@/config/constants';
@@ -7,9 +7,6 @@ import ThemeRegistry from '@/components/providers/ThemeRegistry/ThemeRegistry';
 import QueryProvider from '@/components/providers/QueryProvider';
 import '@/styles/global.scss';
 
-/**
- * Page metadata.
- */
 export const metadata: Metadata = {
   title: {
     default: `React starter${PAGE_TITLE_SUFFIX}`,
@@ -36,11 +33,6 @@ type RootLayoutProps = {
   children: React.ReactNode;
 };
 
-/**
- * Function representing the RootLayout component.
- *
- * @returns RootLayout component
- */
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="en" suppressHydrationWarning>

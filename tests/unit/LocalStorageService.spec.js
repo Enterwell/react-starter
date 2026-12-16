@@ -1,142 +1,44 @@
-// Import service
 import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '@/services/LocalStorageService';
 
-/**
- * Class representing the Local Storage mock.
- */
-class LocalStorageMock {
-  constructor() {
-    this.store = {};
-  }
-
-  clear() {
-    this.store = {};
-  }
-
-  getItem(key) {
-    return this.store[key] || null;
-  }
-
-  setItem(key, value) {
-    this.store[key] = String(value);
-  }
-
-  removeItem(key) {
-    delete this.store[key];
-  }
-}
-
-/**
- * Local storage service unit tests.
- */
-describe('Local storage service unit tests', () => {
-  /**
-   * Runs before all unit tests.
-   */
-  beforeAll(() => {
-    Object.defineProperty(window, 'localStorage', { value: new LocalStorageMock(), writable: true });
+describe('Local storage', () => {
+  afterEach(() => {
+    jest.restoreAllMocks();
+    localStorage.clear();
   });
 
-  /**
-   * Testing that the local storage service correctly fetches the property value for a given
-   * key and deserializes it.
-   */
-  it('Correctly returns value for a given key', () => {
-    // Arrange
-    const storingKey = 'key';
-    const storingValue = { name: 'John Doe', age: 28 };
-
-    window.localStorage.setItem(storingKey, JSON.stringify(storingValue));
-
-    // Act
-    const result = getLocalStorageItem(storingKey);
-
-    // Assert
-    expect(typeof result).toBe('object');
-    expect(result).toStrictEqual(storingValue);
+  it('serializes and reads stored objects', () => {
+    const user = { name: 'John Doe', age: 28 };
+    setLocalStorageItem('user', user);
+    expect(localStorage.getItem('user')).toBe(JSON.stringify(user));
+    expect(getLocalStorageItem('user')).toStrictEqual(user);
   });
 
-  /**
-   * Testing that the local storage service returns 'null' if the local storage is undefined.
-   */
-  it('Returns \'null\' if the local storage is undefined', () => {
-    // Arrange
-    const storingKey = 'key';
-
-    // Making the local storage undefined
-    Object.defineProperty(window, 'localStorage', { value: undefined });
-
-    // Act
-    const result = getLocalStorageItem(storingKey);
-
-    // Setting back the local storage mock
-    Object.defineProperty(window, 'localStorage', { value: new LocalStorageMock() });
-
-    // Assert
-    expect(result).toBeNull();
+  it('returns null for missing or damaged entries', () => {
+    expect(getLocalStorageItem('user')).toBeNull();
+    localStorage.setItem('user', '{broken');
+    expect(getLocalStorageItem('user')).toBeNull();
   });
 
-  /**
-   * Testing that the local storage service correctly stores the given value under the given key
-   * by serializing it to JSON string.
-   */
-  it('Correctly stores the given value', () => {
-    // Arrange
-    const storingKey = 'key';
-    const storingValue = { name: 'John Doe', age: 28 };
-
-    const expectedValue = JSON.stringify(storingValue);
-
-    // Act
-    setLocalStorageItem(storingKey, storingValue);
-
-    const result = window.localStorage.getItem(storingKey);
-
-    // Assert
-    expect(typeof result).toBe('string');
-    expect(result).toBe(expectedValue);
+  it('handles a browser that blocks storage access', () => {
+    jest.spyOn(window, 'localStorage', 'get').mockImplementation(() => {
+      throw new DOMException('Storage blocked', 'SecurityError');
+    });
+    expect(getLocalStorageItem('user')).toBeNull();
   });
 
-  /**
-   * Testing that the local storage service does not store the given
-   * value if the local storage is undefined.
-   * The service should not throw because accessing undefined.
-   */
-  it('Does not store if the local storage is undefined', () => {
-    // Arrange
-    const storingKey = 'key';
-    const storingValue = { name: 'John Doe', age: 28 };
-
-    // Making the local storage undefined
-    Object.defineProperty(window, 'localStorage', { value: undefined });
-
-    // Act
-    setLocalStorageItem(storingKey, storingValue);
-
-    // Assert
-    expect(window.localStorage).toBeUndefined();
-
-    // Setting back the local storage mock
-    Object.defineProperty(window, 'localStorage', { value: new LocalStorageMock() });
+  it('can run without browser storage', () => {
+    jest.spyOn(window, 'localStorage', 'get').mockReturnValue(undefined);
+    expect(getLocalStorageItem('user')).toBeNull();
+    expect(() => setLocalStorageItem('user', 'John')).not.toThrow();
+    expect(() => removeLocalStorageItem('user')).not.toThrow();
   });
 
-  /**
-   * Testing that the local storage service correctly removes the property by its given key
-   * from local storage.
-   */
-  it('Correctly removes value for a given key', () => {
-    // Arrange
-    const storingKey = 'key';
-    const storingValue = { name: 'John Doe', age: 28 };
-
-    window.localStorage.setItem(storingKey, storingValue);
-
-    // Act
-    removeLocalStorageItem(storingKey);
-
-    const result = window.localStorage.getItem(storingKey);
-
-    // Assert
-    expect(result).toBeNull();
+  it('removes entries explicitly or by setting them to null', () => {
+    setLocalStorageItem('first', 1);
+    setLocalStorageItem('second', 2);
+    removeLocalStorageItem('first');
+    setLocalStorageItem('second', null);
+    expect(localStorage.getItem('first')).toBeNull();
+    expect(localStorage.getItem('second')).toBeNull();
   });
 });

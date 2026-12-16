@@ -1,10 +1,5 @@
 name: CI
 
-# Variables
-env:
-  BRANCH_NAME: ${{ github.head_ref || github.ref_name }}
-
-# Triggering the workflow on PRs and pushes to relevant branches
 on:
   pull_request:
     branches:
@@ -12,15 +7,13 @@ on:
       - feature/**
 
 jobs:
-  # Build and test job
   build-and-test:
     name: Build and test
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
 
     steps:
-      # Checkout
       - name: Checkout
         uses: actions/checkout@v7
 
@@ -31,14 +24,12 @@ jobs:
           cache: true
           require-lockfile: true
 
-      # Linting the application
       - name: Pnpm lint
         run: pnpm lint
 
       - name: Check types
         run: pnpm typecheck
 
-      # Persisting Next.js' cache across builds
       - name: Use Next.js cache
         uses: actions/cache@v6
         with:
@@ -49,41 +40,29 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-nextjs-${{ hashFiles('**/pnpm-lock.yaml') }}-
 
-      # Building the application
       - name: Pnpm build
         run: pnpm build
 
-      # Installing Playwright's browsers
       - name: Install Playwright's browsers
         if: hashFiles('playwright.config.ts') != ''
         run: pnpm exec playwright install --with-deps --only-shell
 
-      # Running application tests
-      - name: Pnpm test
-        run: pnpm run --if-present test
+      - name: Run unit tests
+        run: pnpm run --if-present test:unit
 
-      # Running E2E screenshots check
-      - name: E2E check
+      - name: Run component tests
+        run: pnpm run --if-present test:component
+
+      - name: Run end-to-end tests and compare screenshots
         run: pnpm run --if-present e2e-check
 
-      # Committing E2E screenshot changes
-      - name: Commit E2E changes
-        if: github.event.pull_request.head.repo.full_name == github.repository && hashFiles('playwright.config.ts') != ''
-        uses: EndBug/add-and-commit@v11.1.1
-        with:
-          add: .playwright-approved
-          message: "[skip ci] [e2e-check] Automated Playwright E2E screenshot changes commit"
-          new_branch: ${{ env.BRANCH_NAME }}
-
-      # Running Storybook story screenshots check
-      - name: Run stories-check
+      - name: Compare Storybook screenshots
         run: pnpm run --if-present stories-check
 
-      # Committing Storybook story screenshot changes
-      - name: Commit Storybook changes
-        if: github.event.pull_request.head.repo.full_name == github.repository && hashFiles('playwright-stories.config.ts') != ''
-        uses: EndBug/add-and-commit@v11.1.1
+      - name: Upload Playwright failure details
+        if: failure()
+        uses: actions/upload-artifact@v7
         with:
-          add: .stories-approved
-          message: "[skip ci] [storybook-check] Automated Storybook screenshot changes commit"
-          new_branch: ${{ env.BRANCH_NAME }}
+          name: playwright-results
+          path: test-results/
+          if-no-files-found: ignore

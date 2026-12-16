@@ -15,9 +15,6 @@ for (const { id, type } of Object.values(entries)) {
     await page.goto(`/iframe.html?id=${id}&viewMode=story`);
     await expect(page.locator('#storybook-root > :not(style)').first()).toBeAttached();
     await expect(page.locator('body')).toHaveClass(/sb-show-main/);
-    await page.screenshot({
-      path: `.stories-pending/${id}.png`,
-      animations: 'disabled'
-    });
+    await expect(page).toHaveScreenshot(id + '.png');
   });
 }

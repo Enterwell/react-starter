@@ -12,9 +12,6 @@ export async function generateStaticParams() {
   return results.map(({ url }) => ({ pokemonId: getPokemonId(url) }));
 }
 
-/**
- * Pokemon details page metadata.
- */
 export const metadata: Metadata = {
   title: 'Pokemon details'
 };

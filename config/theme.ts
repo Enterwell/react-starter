@@ -1,16 +1,10 @@
-// General imports
 import { createTheme } from '@mui/material/styles';
 
 import colors from './colors';
 
-/**
- * Material-UI theme.
- *
- * @param isDarkMode is dark mode selected flag
- * @type Material-UI theme
- */
 export default function getTheme(isDarkMode: boolean) {
   return createTheme({
+    cssVariables: true,
     palette: {
       mode: isDarkMode ? 'dark' : 'light',
       primary: {

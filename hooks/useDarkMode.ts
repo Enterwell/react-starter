@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react';
 
 import { getIsDarkMode, setIsDarkMode } from '@/services/ThemeService';
+import { showDefaultErrorNotification } from '@/services/NotificationsService';
 
 function subscribe(onChange: () => void) {
   window.addEventListener('storage', onChange);
@@ -12,7 +13,12 @@ function subscribe(onChange: () => void) {
 }
 
 function toggleThemeChange() {
-  setIsDarkMode(!getIsDarkMode());
+  try {
+    setIsDarkMode(!getIsDarkMode());
+  } catch {
+    showDefaultErrorNotification();
+    return;
+  }
   // Native storage events only fire in other tabs.
   window.dispatchEvent(new Event('themechange'));
 }

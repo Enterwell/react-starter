@@ -1,116 +1,61 @@
-import { fileURLToPath } from 'url';
-import path from 'path';
+import { globSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
-import fs from 'fs-extra';
+const features = new Set(process.argv.slice(2));
+const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
+const { scripts, devDependencies } = pkg;
 
-import { getFilesRecursively } from './ci/NodeHelpers.js';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-const args = process.argv.slice(2);
-
-async function setScript(scriptName, value = undefined) {
-  const pkgJson = fs.readJsonSync('package.json');
-  const newScripts = { ...pkgJson.scripts };
-  if (!value) {
-    delete newScripts[scriptName];
-  } else {
-    newScripts[scriptName] = value;
+function removeFiles(...paths) {
+  for (const path of paths) {
+    rmSync(path, { recursive: true, force: true });
   }
-  pkgJson.scripts = newScripts;
-  fs.writeJsonSync('package.json', pkgJson, { spaces: 2 });
 }
 
-async function removePackages(packageNames) {
-  const pkgJson = fs.readJsonSync('package.json');
-  const newDependencies = { ...pkgJson.dependencies };
-  const newDevDependencies = { ...pkgJson.devDependencies };
-  packageNames.forEach((packageName) => {
-    delete newDependencies[packageName];
-    delete newDevDependencies[packageName];
-  });
-  pkgJson.dependencies = newDependencies;
-  pkgJson.devDependencies = newDevDependencies;
-  fs.writeJsonSync('package.json', pkgJson, { spaces: 2 });
+if (features.has('storycap') || features.has('storybook') || features.has('playwright')) {
+  removeFiles('.stories-approved', 'playwright-stories.config.ts', 'tests/stories');
+  delete scripts['stories-check'];
+  delete scripts['stories-update'];
 }
 
-function deleteFiles(directoryPath, regex) {
-  const pathName = path.join(__dirname, directoryPath);
-  getFilesRecursively(pathName)
-    .filter((f) => regex.test(f))
-    .map((f) => fs.removeSync(f));
+if (features.has('storybook')) {
+  removeFiles('.storybook', ...globSync(['components/**/*.stories.*', 'app/**/*.stories.*']));
+  for (const name of ['@storybook/addon-docs', '@storybook/addon-links', '@storybook/nextjs-vite', 'eslint-plugin-storybook', 'storybook']) {
+    delete devDependencies[name];
+  }
+  delete scripts.storybook;
+  delete scripts['build-storybook'];
+
+  const config = readFileSync('eslint.config.mjs', 'utf8');
+  writeFileSync('eslint.config.mjs', config.split('\n').filter(line => !line.includes('storybookConfigs')).join('\n'));
 }
 
-async function removeStoryScreenshots() {
-  fs.removeSync('.stories-approved');
-  fs.removeSync('.stories-pending');
-  fs.removeSync('playwright-stories.config.ts');
-  fs.removeSync('tests/stories');
-  await setScript('stories-check');
+if (features.has('playwright')) {
+  removeFiles('.playwright-approved', 'playwright', 'tests/component', 'tests/integration', 'playwright.config.ts', 'playwright-ct.config.ts');
+  delete devDependencies['@playwright/test'];
+  for (const name of ['test:e2e', 'test:e2e-open', 'e2e-check', 'e2e-update', 'test:component', 'test:component-open']) {
+    delete scripts[name];
+  }
 }
 
-async function removeStorybook() {
-  fs.removeSync('.storybook');
-  deleteFiles('../components', /\.stories\..*$/);
-  deleteFiles('../app', /\.stories\..*$/);
-  await removePackages([
-    '@storybook/addon-docs',
-    '@storybook/addon-links',
-    '@storybook/nextjs-vite',
-    'eslint-plugin-storybook',
-    'storybook'
-  ]);
-  await setScript('storybook');
-  await setScript('build-storybook');
-
-  const config = fs.readFileSync('eslint.config.mjs', 'utf8');
-  fs.writeFileSync('eslint.config.mjs', config.split('\n').filter(line => !line.includes('storybookConfigs')).join('\n'));
+if (features.has('jest')) {
+  removeFiles('tests/unit', 'jest.config.js');
+  delete devDependencies.jest;
+  delete devDependencies['jest-environment-jsdom'];
+  delete scripts['test:unit'];
 }
 
-async function removePlaywright() {
-  fs.removeSync('.playwright-approved');
-  fs.removeSync('.playwright-pending');
-  fs.removeSync('playwright');
-  fs.removeSync('tests/component');
-  fs.removeSync('tests/integration');
-  fs.removeSync('./playwright.config.ts');
-  fs.removeSync('./playwright-ct.config.ts');
-  await removePackages(['@playwright/test']);
-  await setScript('test:e2e');
-  await setScript('test:e2e-open');
-  await setScript('e2e-check');
-  await setScript('test:component');
-  await setScript('test:component-open');
-}
-
-async function removeJest() {
-  fs.removeSync('tests/unit');
-  fs.removeSync('./jest.config.js');
-  await removePackages(['jest', 'jest-environment-jsdom']);
-  await setScript('test:unit');
-}
-
-if (args.some(arg => ['storycap', 'storybook', 'playwright'].includes(arg))) {
-  await removeStoryScreenshots();
-}
-if (args.includes('storybook')) {
-  await removeStorybook();
-}
-if (args.includes('playwright')) {
-  await removePlaywright();
-}
-if (args.includes('jest')) {
-  await removeJest();
-}
-
-const { scripts } = fs.readJsonSync('package.json');
-if (args.includes('jest') || args.includes('playwright')) {
+if (features.has('jest') || features.has('playwright')) {
   const tests = ['test:unit', 'test:component', 'test:e2e'].filter(name => scripts[name]);
-  await setScript('test', tests.map(name => `pnpm ${name}`).join(' && '));
+  if (tests.length) {
+    scripts.test = tests.map(name => `pnpm ${name}`).join(' && ');
+  } else {
+    delete scripts.test;
+  }
 }
 
 if (!scripts.storybook && !scripts['test:component']) {
-  fs.removeSync('vite.config.mts');
-  await removePackages(['vite', 'vite-plugin-svgr']);
+  removeFiles('vite.config.mts');
+  delete devDependencies.vite;
+  delete devDependencies['vite-plugin-svgr'];
 }
+
+writeFileSync('package.json', JSON.stringify(pkg, null, 2) + '\n');

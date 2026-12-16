@@ -79,7 +79,6 @@ export default function PokemonDetailsPage() {
       <Link
         href={withPage('/pokemons', { page })}
         className={styles.link}
-        data-testid="pokemon-link"
       >
         Go back
       </Link>
