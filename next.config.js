@@ -11,6 +11,17 @@ const withBundleAnalyzer = require('@next/bundle-analyzer')({
 const nextConfig = {
   reactStrictMode: true,
   productionBrowserSourceMaps: true,
+  async headers() {
+    // Let the development worker emitted by webpack handle requests from the whole app.
+    if (process.env.NODE_ENV !== 'development' || process.env.NEXT_PUBLIC_API_MOCKING !== 'true') {
+      return [];
+    }
+
+    return [{
+      source: '/_next/static/media/mockServiceWorker.:hash.js',
+      headers: [{ key: 'Service-Worker-Allowed', value: '/' }]
+    }];
+  },
   images: {
     remotePatterns: [
       {
@@ -26,7 +37,7 @@ const nextConfig = {
       'app-models',
       'component-models', 'components', 'config',
       'helpers', 'hooks',
-      'mappers', 'models',
+      'mappers', 'mocks', 'models',
       'playwright',
       'repositories',
       'services',
