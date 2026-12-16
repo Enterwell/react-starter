@@ -3,11 +3,14 @@ import { flushSync } from 'react-dom';
 
 import UserInformation from '@/components/UserInformation/UserInformation';
 import ThemeSwitcher from '@/components/ThemeSwitcher/ThemeSwitcher';
+import TeamModal from '@/components/PokemonTeam/TeamModal';
+import TeamList from '@/components/PokemonTeam/TeamList';
+import TeamForm from '@/components/PokemonTeam/TeamForm';
 import Pagination from '@/components/Pagination/Pagination';
 import LoadingContainer from '@/components/LoadingContainer/LoadingContainer';
 import '@/styles/global.scss';
 
-const components = { LoadingContainer, Pagination, ThemeSwitcher, UserInformation };
+const components = { LoadingContainer, Pagination, TeamForm, TeamList, TeamModal, ThemeSwitcher, UserInformation };
 const root = createRoot(document.getElementById('root'));
 
 Object.assign(window, {
