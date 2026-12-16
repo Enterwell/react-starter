@@ -1,0 +1,9 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 134}, "map": {"version":3,"sources":["turbopack:///[project]/app/error.tsx"],"sourcesContent":["'use client';\n\nimport styles from './error.module.scss';\n\nexport default function ErrorPage() {\n  return (\n    <div className={styles.container}>\n      <h1 className={styles.title} data-testid=\"heading\">\n        500\n      </h1>\n      <h2 className={styles.subtitle}>\n        Ooops, something went wrong\n      </h2>\n    </div>\n  );\n}\n"],"names":["ErrorPage","className","container","title","subtitle"],"mappings":"iBAEA,EAAA,EAAA,CAAA,CAAA,wBAEe,SAASA,EACtB,MACE,CAAA,EAAA,EAAA,IAAA,EAAC,MAAA,CAAIC,UAAW,EAAA,OAAM,CAACC,SAAS,WAC9B,CAAA,EAAA,EAAA,GAAA,EAAC,KAAA,CAAGD,UAAW,EAAA,OAAM,CAACE,KAAK,CAAE,cAAY,mBAAU,QAGnD,CAAA,EAAA,EAAA,GAAA,EAAC,KAAA,CAAGF,UAAW,EAAA,OAAM,CAACG,QAAQ,UAAE,kCAKtC"}},
+    {"offset": {"line": 0, "column": 431}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 438}, "map": {"version":3,"sources":["turbopack:///[project]/app/error.module.scss [app-client] (css module)"],"sourcesContent":["__turbopack_context__.v({\n  \"container\": \"gQFIoq_container\",\n  \"subtitle\": \"gQFIoq_subtitle\",\n  \"title\": \"gQFIoq_title\",\n});\n"],"names":[],"mappings":"IAAA,EAAA,CAAA,CAAA,CACA,UAAA,mBACA,SAAA,kBACA,MAAA,cACA"}},
+    {"offset": {"line": 0, "column": 526}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}
