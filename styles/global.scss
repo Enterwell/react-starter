@@ -1,5 +1,3 @@
-@import "noty";
-
 body, html, #__next {
 	height: 100%;
 	width: 100%;
@@ -7,4 +5,18 @@ body, html, #__next {
 
 a:visited {
 	color: inherit;
+}
+
+// Let the close button handle clicks anywhere on the notification.
+.notification[data-sonner-toast] button[data-close-button] {
+  position: static;
+  transform: none;
+  order: 1;
+  flex-shrink: 0;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
 }

@@ -279,6 +279,8 @@ Repository methods use individual mappers to map the data they retrieve.
 
 Services are sets of functions that provide an application-specific role, such as displaying notifications, communicating with `local storage`, communicating with an API or something else.
 
+The root layout mounts one Sonner `Toaster`. Use [NotificationsService](./services/NotificationsService.ts) to show messages in the bottom-right corner. Success messages disappear after three seconds. Errors, warnings and info messages stay open until the user clicks them or you call `.close()` on the returned notification. To set a custom timeout, pass milliseconds to `showNotification(message, type, timeout)`. Omitting the timeout or passing `0` keeps the message open.
+
 #### Helper
 
 Helpers are sets of functions very similar in purpose to services, but still a little less specific and they usually provide some "stupid" service that is repeated in several places in the application.
@@ -499,7 +501,7 @@ The following are packages that have been added to the project by default and wi
 * [`playwright`](https://playwright.dev/) - library that allows you to write tests for the application
 * [`@mui/material`](https://mui.com/) / [`@mui/icons-material`](https://mui.com/components/material-icons/) - a collection of React components and icons that allows us not to reinvent the wheel by writing our own buttons, inputs and other components
 * [`axios`](https://github.com/axios/axios) - HTTP client that allows easy communication between the application and the server or an API
-* [`noty`](https://ned.im/noty/#/) - library used to display notifications within the application
+* [`sonner`](https://sonner.emilkowal.ski/) - displays notifications through [NotificationsService](./services/NotificationsService.ts)
 * [`clsx`](https://github.com/lukeed/clsx) - package that simplifies conditional class assignment to HTML elements / React components
 
 ### Additional packages
