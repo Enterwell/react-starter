@@ -4,6 +4,8 @@ const nextConfig = {
   agentRules: false,
   experimental: { agentUpgrade: false },
   devIndicators: process.env.PLAYWRIGHT_TEST ? false : undefined,
+  // An empty string lets Turbopack omit Sentry when the DSN is unset.
+  env: { NEXT_PUBLIC_SENTRY_DSN: process.env.NEXT_PUBLIC_SENTRY_DSN || '' },
   productionBrowserSourceMaps: true,
   output: process.env.STATIC_EXPORT === 'true' ? 'export' : undefined,
   turbopack: {
@@ -34,4 +36,13 @@ const nextConfig = {
   }
 };
 
-module.exports = nextConfig;
+if (process.env.NEXT_PUBLIC_SENTRY_DSN) {
+  const { withSentryConfig } = require('@sentry/nextjs/config');
+  module.exports = withSentryConfig(nextConfig, {
+    telemetry: false,
+    // Skip release creation and source map uploads in this demo.
+    useRunAfterProductionCompileHook: false
+  });
+} else {
+  module.exports = nextConfig;
+}

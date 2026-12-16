@@ -4,7 +4,8 @@ import ErrorPage from './error';
 
 const meta = {
   title: 'Pages/InternalServerError',
-  component: ErrorPage
+  component: ErrorPage,
+  args: { error: new Error('Example render error') }
 } satisfies Meta<typeof ErrorPage>;
 
 export default meta;

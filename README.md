@@ -62,6 +62,7 @@ If any doubts remain after reading this document, feel free to contact us via [G
 
 * [Quick start](#quick-start)
   * [Mocking the API locally](#mocking-the-api-locally)
+  * [Logging with Sentry](#logging-with-sentry)
 * [Why React and why Next.js?](#why-react-and-why-nextjs)
 * [Project structure](#project-structure)
   * [Project root files](#project-root-files)
@@ -156,6 +157,25 @@ console.log((await fetch(item)).status); // 404
 
 Remove the two overrides and restart `pnpm dev` to return to the real API. Production builds omit the worker and handlers even when the flag is set.
 
+### Logging with Sentry
+
+We usually choose [Sentry](https://docs.sentry.io/platforms/javascript/guides/nextjs/) for smaller projects and [Azure Application Insights](https://learn.microsoft.com/en-us/azure/azure-monitor/app/javascript-sdk) for larger ones. The starter includes Sentry. Leave `NEXT_PUBLIC_SENTRY_DSN` empty to keep reporting off.
+
+To try it locally, copy the public DSN from your Sentry project's **Settings → Client Keys (DSN)**. Put it in `.env.development.local` with the [local API mock](#mocking-the-api-locally) settings and restart `pnpm dev`. This value is visible in the browser. Never put an auth token here.
+
+```dotenv
+NEXT_PUBLIC_SENTRY_DSN=<your public DSN>
+NEXT_PUBLIC_API_MOCKING=true
+NEXT_PUBLIC_API_URL=/mock-api/
+```
+
+1. Open [a Pokémon missing from the mock data](http://localhost:3000/pokemons/99999). The page offers **Retry**. In Sentry's **Logs**, look for the warning `API request failed` with `status` set to `404`.
+2. Set `errorStatus` to `503` in [mocks/browser.ts](mocks/browser.ts) and reload. Look for `API request failed with status 503` in **Issues**. Restore `errorStatus` to `undefined` when done.
+
+[LoggingService](services/LoggingService.ts) logs 4xx responses as warnings and reports other query failures as exceptions. It also reports client render errors caught by the route and root error boundaries. Next.js reports server errors through [`onRequestError`](instrumentation.ts).
+
+For deployment, set `NEXT_PUBLIC_SENTRY_DSN` before `pnpm build` or `pnpm export`. Static exports only report browser events. The demo skips release creation and source map uploads. Review the [data collection settings](services/LoggingService.ts) before enabling reporting for real users.
+
 ### Customizing features
 
 You can remove features you don't plan to use by calling `pnpm feature:remove <FEATURE>`. The available features are listed below. Run `pnpm install` afterward to update the lockfile.
@@ -189,6 +209,7 @@ The React starter's root contains all the configuration files of the tools used 
 * `pnpm-lock.yaml` - used by [pnpm](https://pnpm.io/) to know exactly which versions of the packages need to be installed
 * [`renovate.json`](renovate.json) - configures [dependency updates with Renovate](#dependency-updates-with-renovate)
 * `next.config.js` - used for defining non-default [Next.js](https://nextjs.org/) configuration
+* [`instrumentation-client.ts`](instrumentation-client.ts) and [`instrumentation.ts`](instrumentation.ts) - initialize Sentry in the browser and on the server when a DSN is configured
 * `README.md` - used for project description - how to get it started, some basic things about the packages used or some other tips for people who will work on the project in the future
 * `CHANGELOG.md` - used for keeping [application change logs](https://keepachangelog.com/en/1.0.0/) (adding new features, fixing bugs, etc.)
 
@@ -403,6 +424,7 @@ The following are packages that have been added to the project by default and wi
 * [`playwright`](https://playwright.dev/) - library that allows you to write tests for the application
 * [`@mui/material`](https://mui.com/) / [`@mui/icons-material`](https://mui.com/components/material-icons/) - a collection of React components and icons that allows us not to reinvent the wheel by writing our own buttons, inputs and other components
 * [`sonner`](https://sonner.emilkowal.ski/) - displays notifications through [NotificationsService](./services/NotificationsService.ts)
+* [`@sentry/nextjs`](https://docs.sentry.io/platforms/javascript/guides/nextjs/) - [logging and error reporting](#logging-with-sentry)
 * [`clsx`](https://github.com/lukeed/clsx) - package that simplifies conditional class assignment to HTML elements / React components
 
 ### Additional packages
@@ -415,7 +437,6 @@ If none of the following packages meet your wishes and demands, you need to add 
 * [`@enterwell/enum-helper`](https://github.com/Enterwell/js-enum-helper) - another "homemade" package that makes it easier to work with enums
 * [`@mui/lab`](https://mui.com/components/about-the-lab/) - an additional collection of MUI components that have not yet become an integral part of the core collection
 * [`@material-ui/pickers`](https://material-ui-pickers.dev/) - a collection of time and date picker components also developed by the MUI (formerly known as Material-UI) team
-* [`sentry`](https://sentry.io/welcome/) - application error tracking package (so-called *error monitoring*)
 * [`i18next`](https://www.i18next.com/) / [`react-i18next`](https://react.i18next.com/) - framework for internalization of applications with minimal overhead
 * [`moment`](https://momentjs.com/) - library that makes it easier to work with dates and times
 
